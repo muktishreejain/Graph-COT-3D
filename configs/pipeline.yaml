@@ -1,0 +1,92 @@
+# SAM2-Centric Phase 1 pipeline configuration
+
+runtime:
+  device: "cuda"
+  sequential_model_loading: true
+  clear_cache_between_stages: true
+
+output:
+  base_dir: "outputs"
+  timestamp_dirs: true
+  stage01_dir: "01_masks"
+  stage02_dir: "02_attributes"
+  stage03_dir: "03_geometry"
+  stage04_dir: "04_object_registry"
+  stage05_dir: "05_scene_graph"
+
+stage01_masks:
+  points_per_side: 32
+  pred_iou_thresh: 0.90
+  stability_score_thresh: 0.95
+  box_nms_thresh: 0.7
+  min_area_frac: 0.0010
+  tau_contain: 0.80
+  tau_iou: 0.80
+  tau_iou_small: 0.60
+  small_mask_area_frac: 0.006
+  tau_contain_small: 0.50
+  centroid_dup_dist_frac: 0.04
+  highlight_v_min: 0.82
+  highlight_area_frac: 0.012
+  bbox_dup_iou: 0.50
+  bbox_dup_area_ratio: 0.85
+  tau_bbox_iou: 0.65
+  split_min_component_frac: 0.10
+  split_min_component_pixels: 80
+  split_color_delta_e: 14.0
+  split_depth_rel_sep: 0.10
+  split_enable_color: true
+  split_enable_cc: true
+  split_enable_depth: true
+  multiscale_enabled: true
+  multiscale_scale: 2.0
+  multiscale_grid: 4
+  multiscale_sparse_ratio: 0.45
+  cc_proposals_enabled: true
+  cc_min_saturation: 45
+  cc_min_area_frac: 0.00035
+  coverage_recovery_enabled: true
+  coverage_min_ratio: 0.55
+  coverage_recovery_iou_max: 0.30
+  vggt_before_attributes: true
+  s_thresh: 0.15
+  v_margin: 0.12
+  shadow_chromatic_min: 0.18
+  shadow_dark_value_max: 0.22
+
+stage02_attributes:
+  enabled: true
+
+stage03_vggt:
+  max_image_dim: 1024
+
+stage04_mask_projection:
+  min_points_threshold: 50
+  fallback_to_2d: true
+
+stage05_scene_graph:
+  graph_layout: "spring"
+  figure_dpi: 300
+  figure_size: [14, 10]
+  depth_threshold: 0.05
+  lateral_threshold: 0.05
+  occlusion_score_min: 0.15
+  relation_temperature: 0.05
+  sphere_bbox_aspect_min: 0.7
+  sphere_bbox_aspect_max: 1.4
+  unreliable_mask_edge_weight: 0.35
+  extent_z_lateral_ratio_max: 1.5
+  size_small_bbox_ratio: 0.65
+  size_small_lateral_ratio: 0.55
+  confidence_weighted_edges: true
+  support_relations: true
+  support_vertical_tol: 0.04
+  support_overlap_min: 0.12
+  ground_contact_tol: 0.05
+  consistency_regularizer: false
+  referring_expressions: true
+  k_nearest_spatial_neighbors: 0
+  sparsify_near_edges: true
+
+logging:
+  level: "INFO"

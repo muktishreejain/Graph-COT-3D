@@ -1,0 +1,31 @@
+# FinalFullCode — Model Configuration (SAM2-Centric Phase 1)
+
+offline:
+  enabled: true
+
+checkpoints_dir: "checkpoints"
+
+# Stage 1: SAM 2.1 automatic mask generation
+sam2:
+  variant: "hiera_small"
+  hf_model_id: "facebook/sam2.1-hiera-small"
+  checkpoint: "checkpoints/sam2/sam2.1_hiera_small.pt"
+  model_cfg: "configs/sam2.1/sam2.1_hiera_s.yaml"
+  image_size: 1024
+
+# Stage 2: DINOv2 shape classifier
+dinov2:
+  path: "models/checkpoints/dinov2"
+  model_id: "facebook/dinov2-base"
+
+# Stage 3: VGGT point map
+vggt:
+  hf_model_id: "facebook/VGGT-1B"
+  local_cache: "checkpoints/vggt"
+  dtype: "float16"
+  image_size: 518
+
+# Phase 5 LLM (not used in Phase-1 main.py)
+qwen:
+  model_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+  local_path: "checkpoints/qwen/Qwen2.5-VL-3B"

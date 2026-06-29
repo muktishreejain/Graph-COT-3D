@@ -1,0 +1,25 @@
+{
+  "_comment": "Pinned external repository revisions. Updated by scripts/clone_external.ps1.",
+  "GroundingDINO": {
+    "url": "https://github.com/IDEA-Research/GroundingDINO.git",
+    "tag": null,
+    "commit": null,
+    "installed": false,
+    "install_command": "pip install -e external/GroundingDINO"
+  },
+  "SAM2": {
+    "url": "https://github.com/facebookresearch/sam2.git",
+    "tag": null,
+    "commit": null,
+    "installed": false,
+    "note": "Also available via: pip install sam-2 (recommended for Windows)",
+    "install_command": "pip install sam-2"
+  },
+  "VGGT": {
+    "url": "https://github.com/facebookresearch/vggt.git",
+    "tag": null,
+    "commit": null,
+    "installed": false,
+    "install_command": "pip install -e external/VGGT"
+  }
+}

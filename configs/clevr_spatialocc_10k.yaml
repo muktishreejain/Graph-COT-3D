@@ -1,0 +1,157 @@
+# CLEVR-SpatialOcc-10K benchmark configuration
+# Extends base CLEVR paths; eval outputs go to outputs/clevr_spatialocc_10k/
+
+dataset:
+  name: "CLEVR"
+  clevr_root: "data/CLEVR_v1.0"
+  cogent_root: "data/CLEVR_CoGenT_v1.0"
+  data_root: "data/CLEVR_v1.0"
+  image_subdir: "images"
+  questions_subdir: "questions"
+  scenes_subdir: "scenes"
+  splits:
+    clevr: ["train", "val", "test"]
+    cogent: ["trainA", "valA", "valB", "testA", "testB"]
+
+eval:
+  default_split:
+    clevr: "val"
+    cogent: "valB"
+  output_base: "outputs/clevr_spatialocc_10k"
+  output_layout: "flat"
+  images_dir: "data/CLEVR_v1.0/images/val"
+  pipeline_tmp_base: "outputs/_clevr_pipeline_tmp"
+  config_dir: "configs"
+  spatial_questions: "outputs/clevr_spatialocc_10k/spatialquestions.json"
+  scene_reference_questions: null
+  question_categories:
+    - spatial_single_hop
+    - spatial_multi_hop
+    - occlusion_presence
+    - occlusion_count
+    - counterfactual_visibility
+  benchmark:
+    name: "CLEVR-SpatialOcc-10K"
+    num_images: 500
+    questions_per_image: 20
+    seed: 42
+    category_budget:
+      spatial_single_hop: 5
+      spatial_multi_hop: 5
+      occlusion_presence: 3
+      occlusion_count: 3
+      counterfactual_visibility: 4
+  use_qwen: false
+  qwen_gate:
+    enabled: false
+  gate:
+    dataset: "clevr"
+    split: "val"
+    image_index: 14482
+
+# Inherit pipeline thresholds from base config
+stage01_masks:
+  points_per_side: 40
+  pred_iou_thresh: 0.88
+  stability_score_thresh: 0.93
+  min_area_frac: 0.0006
+  multiscale_grid: 6
+  multiscale_sparse_ratio: 0.55
+  cc_min_area_frac: 0.00025
+  coverage_min_ratio: 0.62
+  coverage_recovery_iou_max: 0.35
+
+depth_split:
+  depth_split_min_gap: 0.15
+  depth_split_min_gap_abs: 0.02
+  min_fragment_area: 120
+  min_fragment_area_frac: 0.12
+  compactness_min: 0.35
+  merge_overlap_min: 0.92
+  sibling_overlap_merge_min: 0.02
+
+small_object:
+  min_mask_area: 60
+  small_object_area_floor: 80
+  second_pass_enabled: true
+  second_pass_iou_max: 0.42
+  second_pass_containment_max: 0.50
+  second_pass_chromatic_min: 0.20
+  shadow_preserve_compactness_min: 0.55
+
+under_detection_recovery:
+  depth_variance_pass_enabled: true
+  depth_std_grid: 8
+  depth_std_thresh: 0.035
+  depth_gap_coverage_max: 0.30
+  depth_gap_recovery_iou_max: 0.35
+  occlusion_proxy_pass_enabled: true
+  occlusion_proxy_iou_min: 0.15
+  occlusion_proxy_iou_max: 0.55
+
+dedup:
+  strategy: graph_aware
+  dedup_iou_threshold: 0.75
+  dedup_centroid_distance: 0.10
+  dedup_attribute_match_weight: 0.25
+  dedup_containment_threshold: 0.85
+  dedup_depth_distance: 0.06
+  graph_dedup_iou_threshold: 0.45
+
+background_filter:
+  enabled: true
+  min_area_frac: 0.22
+  max_geometry_reliability: 0.40
+  min_depth_std: 0.06
+  min_bbox_coverage: 0.18
+  require_floor_contact: true
+  floor_cy_norm_min: 0.50
+
+phantom_filter:
+  enabled: true
+  max_area_frac: 0.025
+  max_compactness: 0.68
+  max_bbox_coverage: 0.035
+  max_sam_score: 0.92
+  max_geometry_reliability: 0.87
+  min_neighbor_count: 0
+  neighbor_dist_px: 150.0
+
+shape_refinement:
+  cylinder_guard_enabled: true
+
+node_identity:
+  harmonize_labels: true
+  renumber_by_position: true
+
+size_estimation:
+  method: metric_3d_lateral
+  cluster_mode: hybrid
+  size_boundary: 0.085
+  size_reference_median: 0.098
+  scene_median_ratio: 0.75
+  min_cluster_gap: 0.35
+
+attributes:
+  color_checkpoint: "checkpoints/color_classifier_best.pth"
+  material_checkpoint: "checkpoints/material_classifier_best.pth"
+  color_reliable_threshold: 0.55
+  material_reliable_threshold: 0.55
+
+visibility:
+  occlusion_threshold: 0.15
+
+occlusion:
+  mode: nearest_behind
+  min_mask_overlap: 0.03
+  depth_min_separation: 0.01
+  mask_dilate_px: 5
+  score_min: 0.05
+
+scene_graph:
+  min_distance: 0.01
+  depth_threshold: 0.05
+  lateral_threshold: 0.05
+  overlap_iou_threshold: 0.15
+  occlusion_iou_threshold: 0.10
+  occlusion_depth_threshold: 0.05

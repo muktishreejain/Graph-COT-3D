@@ -1,0 +1,17 @@
+# Central pipeline defaults (extend per-environment overrides in other yaml files)
+
+experiment:
+  seed: 42
+
+viz:
+  mode: minimal          # minimal | full
+  save_3d_views:         # used when mode=minimal
+    - isometric
+  min_calib_samples: 30  # calibration / uncertainty plots need >= N samples
+
+perception:
+  use_geometry_shape: true       # point-cloud shape features (audit / hint only)
+  use_size_estimator: true       # size confidence from 3D volume clustering
+  use_sam_score_in_uncertainty: true  # wire masks.json sam_score into probabilistic graph
+  # Shape final label: decide_shape() ordered arbitration (perception/fusion.py)
+  # Thresholds: configs/shape_geometry_thresholds.json (calibrate via scripts/calibrate_shape_geometry_thresholds.py)

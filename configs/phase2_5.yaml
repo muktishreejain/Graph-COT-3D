@@ -1,0 +1,58 @@
+# Phase 2–5 Configuration
+# ========================
+
+experiment:
+  seed: 42
+  save_config: true
+  save_timestamps: true
+
+qa:
+  agreement_threshold: 0.5
+  numeric_consistency_required: true
+
+phase2:
+  reasoning:
+    supported_operations:
+      - filter_color
+      - filter_shape
+      - filter_material
+      - filter_size
+      - left_of
+      - right_of
+      - behind
+      - front_of
+      - count
+      - exist
+      - compare
+      - query_attribute
+
+phase3:
+  xai:
+    method: trace_guided  # trace_guided | subgraphx
+    metrics:
+      - fidelity
+      - sparsity
+      - sufficiency
+      - comprehensiveness
+
+phase4:
+  counterfactual:
+    test_node_removal: true
+    test_edge_removal: true
+
+phase5:
+  uncertainty:
+    detection_weight: 0.4
+    segmentation_weight: 0.35
+    geometry_weight: 0.25
+    calibration_bins: 10
+
+llm:
+  model_id: "Qwen/Qwen2.5-VL-3B-Instruct"
+  local_path: "checkpoints/qwen/Qwen2.5-VL-3B"
+  device: cuda
+  load_model: true  # loads from checkpoints/qwen/Qwen2.5-VL-3B when --use_qwen
+
+visualization:
+  dpi: 200
+  figure_size: [10, 8]
