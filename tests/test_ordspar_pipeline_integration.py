@@ -20,7 +20,7 @@ from graph.relation_recompute import OrdSpaRRecomputeContext, recompute_spatial_
 from ordspar.model import OrdSpaRSceneGraphModel
 from ordspar.pipeline_adapter import build_object_feature_bundles, dict_to_networkx
 from ordspar.symbolic_decoder import SymbolicDecoder
-from pipeline.stage05_scene_graph import Stage05SceneGraph
+from uncertainty.pipeline.stage05_scene_graph import Stage05SceneGraph
 
 
 class _StubDinov2Encoder:

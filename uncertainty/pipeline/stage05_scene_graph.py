@@ -279,7 +279,7 @@ class Stage05SceneGraph:
 
         object_attributes: Dict[str, dict] = {}
         if attributes_json_path and Path(attributes_json_path).exists():
-            from pipeline.stage02_attributes import Stage02Attributes
+            from uncertainty.pipeline.stage02_attributes import Stage02Attributes
             object_attributes = Stage02Attributes.attributes_by_id(
                 Stage02Attributes.load_from_json(attributes_json_path)
             )

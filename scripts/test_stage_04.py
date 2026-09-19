@@ -36,7 +36,7 @@ def run_test(
     masks_json: Path,
     point_map_npz: Path,
 ) -> bool:
-    from pipeline.stage04_mask_projection import Stage04MaskProjection
+    from uncertainty.pipeline.stage04_mask_projection import Stage04MaskProjection
 
     print(f"\n{'='*60}")
     print(f"  Stage 05 Gate Test — Mask Projection")

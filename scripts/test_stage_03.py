@@ -54,7 +54,7 @@ def _run_dimensionality_regression_checks() -> None:
 
 
 def run_test(image_path: Path, device: str = "cuda") -> bool:
-    from pipeline.stage03_vggt import Stage03VGGT
+    from uncertainty.pipeline.stage03_vggt import Stage03VGGT
 
     print(f"\n{'='*60}")
     print(f"  Stage 04 Gate Test — VGGT Point Map")

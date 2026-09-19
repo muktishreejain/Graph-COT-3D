@@ -326,7 +326,7 @@ class Stage04MaskProjection:
         if attributes_json_path is not None:
             attributes_json_path = Path(attributes_json_path)
             if attributes_json_path.exists():
-                from pipeline.stage02_attributes import Stage02Attributes
+                from uncertainty.pipeline.stage02_attributes import Stage02Attributes
                 attributes_by_id = Stage02Attributes.attributes_by_id(
                     Stage02Attributes.load_from_json(attributes_json_path)
                 )

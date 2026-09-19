@@ -127,7 +127,7 @@ def apply_post_perception_filters_to_folder(
             image_path = Path(ip)
 
     from pipeline_io.config import load_merged_config
-    from pipeline.stage05_scene_graph import Stage05SceneGraph
+    from uncertainty.pipeline.stage05_scene_graph import Stage05SceneGraph
 
     merged = load_merged_config(config_dir) if config_dir else cfg
     sg_cfg = merged.get("scene_graph", {})

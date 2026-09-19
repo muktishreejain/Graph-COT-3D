@@ -10,7 +10,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from pipeline.stage05_scene_graph import Stage05SceneGraph
+from uncertainty.pipeline.stage05_scene_graph import Stage05SceneGraph
 from pipeline_io.output_manager import OutputManager
 from utils.object_registry import build_object_registry
 

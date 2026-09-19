@@ -14,7 +14,7 @@ def main() -> None:
     import argparse
     import yaml
     from utils.checkpoint_paths import resolve_sam2_checkpoint
-    from pipeline.stage01_masks import Stage01Masks
+    from uncertainty.pipeline.stage01_masks import Stage01Masks
 
     p = argparse.ArgumentParser()
     p.add_argument("--image", default=str(PROJECT_ROOT / "data" / "test.png"))

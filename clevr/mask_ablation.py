@@ -217,7 +217,7 @@ def build_scene_graph(
     *,
     config_dir: Optional[Path] = None,
 ) -> dict:
-    from pipeline.stage05_scene_graph import Stage05SceneGraph
+    from uncertainty.pipeline.stage05_scene_graph import Stage05SceneGraph
     from pipeline_io.config import load_merged_config
     from graph.node_identity import apply_node_harmonization
 

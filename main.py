@@ -147,7 +147,7 @@ def run_pipeline(
         mgr.write_json({"success": False, **failure}, mgr.pipeline_summary_json)
 
     # ── Stage 1: SAM2 AMG ────────────────────────────────────────────────────
-    from pipeline.stage01_masks import Stage01Masks
+    from uncertainty.pipeline.stage01_masks import Stage01Masks
 
     sam_ckpt = str(resolve_sam2_checkpoint(cfg))
     s01_cfg = cfg.get("stage01_masks", {})
@@ -255,7 +255,7 @@ def run_pipeline(
         )
 
     # ── Early VGGT + depth mask refine (before attributes) ────────────────────
-    from pipeline.stage03_vggt import Stage03VGGT
+    from uncertainty.pipeline.stage03_vggt import Stage03VGGT
 
     t_vggt = time.perf_counter()
     vggt_ran_early = False
@@ -311,7 +311,7 @@ def run_pipeline(
         }
 
     # ── Stage 2: Attributes ───────────────────────────────────────────────────
-    from pipeline.stage02_attributes import Stage02Attributes
+    from uncertainty.pipeline.stage02_attributes import Stage02Attributes
 
     dino_dir = str(resolve_dinov2_dir(cfg))
     shape_ckpt = shape_checkpoint or resolve_shape_classifier(cfg)
@@ -354,7 +354,7 @@ def run_pipeline(
     }
 
     # ── Stage 3: VGGT (if not early) + lifting ────────────────────────────────
-    from pipeline.stage04_mask_projection import Stage04MaskProjection
+    from uncertainty.pipeline.stage04_mask_projection import Stage04MaskProjection
 
     t0 = time.perf_counter()
     _prof_start("03_geometry_lift")
@@ -600,7 +600,7 @@ def run_pipeline(
             mgr.write_json(remap_shape_debug(sd, id_map), mgr.shape_debug_json)
 
     # ── Stage 5: Scene graph ──────────────────────────────────────────────────
-    from pipeline.stage05_scene_graph import Stage05SceneGraph
+    from uncertainty.pipeline.stage05_scene_graph import Stage05SceneGraph
 
     t0 = time.perf_counter()
     _prof_start("05_scene_graph")

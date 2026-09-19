@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 def _refresh_stage02(folder: Path, device: str) -> None:
-    from pipeline.stage02_attributes import Stage02Attributes
+    from uncertainty.pipeline.stage02_attributes import Stage02Attributes
     from pipeline_io.output_manager import OutputManager
     from utils.checkpoint_paths import resolve_dinov2_dir, resolve_shape_classifier
 

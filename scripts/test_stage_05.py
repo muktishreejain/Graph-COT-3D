@@ -81,7 +81,7 @@ def run_test(
     stage2_dir: Path,
     device: str = "cuda",
 ) -> bool:
-    from pipeline.stage05_scene_graph import Stage05SceneGraph
+    from uncertainty.pipeline.stage05_scene_graph import Stage05SceneGraph
 
     print(f"\n{'='*60}")
     print(f"  Stage 06 Gate Test — 3D Scene Graph")

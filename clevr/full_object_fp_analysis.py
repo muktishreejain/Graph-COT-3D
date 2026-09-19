@@ -481,7 +481,7 @@ def remove_nodes_and_rebuild_scene_graph(
             image_path = Path(ip)
 
     from pipeline_io.config import load_merged_config
-    from pipeline.stage05_scene_graph import Stage05SceneGraph
+    from uncertainty.pipeline.stage05_scene_graph import Stage05SceneGraph
     from utils.spatial_relations import load_masks_for_objects
 
     img_h, img_w = masks_payload.get("image_size", [320, 480])

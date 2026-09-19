@@ -32,8 +32,8 @@ def main() -> int:
     from pipeline_io.config import load_merged_config
     from pipeline_io.config import PROJECT_ROOT as PR
     from pipeline_io.output_manager import OutputManager
-    from pipeline.stage01_masks import Stage01Masks
-    from pipeline.stage03_vggt import Stage03VGGT
+    from uncertainty.pipeline.stage01_masks import Stage01Masks
+    from uncertainty.pipeline.stage03_vggt import Stage03VGGT
     from utils.checkpoint_paths import resolve_sam2_checkpoint
 
     cfg = load_clevr_config(args.config)
