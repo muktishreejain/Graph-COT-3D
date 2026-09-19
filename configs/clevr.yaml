@@ -1,0 +1,177 @@
+# FINAL_FULL_PIPELINE — CLEVR Dataset Configuration
+# ===================================================
+
+dataset:
+  name: "CLEVR"
+  variants:
+    - "clevr"
+    - "clevr_humans"
+    - "clevr_cogent"
+
+  # Object vocabulary for CLEVR
+  colors:
+    - "gray"
+    - "red"
+    - "blue"
+    - "green"
+    - "yellow"
+    - "brown"
+    - "purple"
+    - "cyan"
+
+  shapes:
+    - "cube"
+    - "sphere"
+    - "cylinder"
+
+  sizes:
+    - "large"
+    - "small"
+
+  materials:
+    - "rubber"
+    - "metal"
+
+  # Grounding DINO prompt categories (also used for scene graph label mapping)
+  detection_categories:
+    - "cube"
+    - "sphere"
+    - "cylinder"
+
+  # Paths (relative to FINAL_FULL_PIPELINE/ or absolute)
+  clevr_root: "data/CLEVR_v1.0"
+  cogent_root: "data/CLEVR_CoGenT_v1.0"
+  data_root: "data/CLEVR_v1.0"  # legacy alias
+  image_subdir: "images"
+  questions_subdir: "questions"
+  scenes_subdir: "scenes"
+  splits:
+    clevr: ["train", "val", "test"]
+    cogent: ["trainA", "valA", "valB", "testA", "testB"]
+
+eval:
+  default_split:
+    clevr: "val"
+    cogent: "valB"
+  output_base: "outputs/final_full_validation_paper"
+  output_layout: "flat"
+  images_dir: "data/CLEVR_v1.0/images/val"
+  pipeline_tmp_base: "outputs/_clevr_pipeline_tmp"
+  config_dir: "configs"
+  spatial_questions: "outputs/final_full_validation_paper/spatialquestions.json"
+  scene_reference_questions: "data/CLEVR_v1.0/questions/spatialquestions.json"
+  question_categories:
+    - spatial_count
+    - spatial_single_hop
+    - spatial_list
+    - spatial_multi_hop
+    - occlusion_presence
+    - occlusion_query
+    - occlusion_count
+  use_qwen: false
+  qwen_gate:
+    enabled: false
+    sample_image_indices: [14482, 330]
+    require_llm_used: false
+  gate:
+    dataset: "clevr"
+    split: "val"
+    image_index: 14482
+
+# Depth-split guards — prevent fabricating objects from noisy VGGT clusters
+depth_split:
+  depth_split_min_gap: 0.15
+  depth_split_min_gap_abs: 0.02
+  min_fragment_area: 120
+  min_fragment_area_frac: 0.12
+  compactness_min: 0.35
+  merge_overlap_min: 0.92
+  sibling_overlap_merge_min: 0.02
+
+# Small-object recovery (second SAM pass for under-segmentation)
+small_object:
+  min_mask_area: 80
+  small_object_area_floor: 120
+  second_pass_enabled: true
+  second_pass_iou_max: 0.35
+  second_pass_containment_max: 0.45
+  second_pass_chromatic_min: 0.20
+  shadow_preserve_compactness_min: 0.55
+
+# Scene-graph deduplication (before graph construction)
+dedup:
+  strategy: graph_aware
+  dedup_iou_threshold: 0.75
+  dedup_centroid_distance: 0.10
+  dedup_attribute_match_weight: 0.25
+  dedup_containment_threshold: 0.85
+  dedup_depth_distance: 0.06
+  graph_dedup_iou_threshold: 0.45
+
+# Size estimation (VGGT 3D lateral extent; depth-normalized)
+size_estimation:
+  method: metric_3d_lateral
+  cluster_mode: hybrid
+  size_boundary: 0.085
+  size_reference_median: 0.098
+  scene_median_ratio: 0.75
+  min_cluster_gap: 0.35
+
+# Attribute classifiers (DINOv2 linear heads)
+attributes:
+  color_checkpoint: "checkpoints/color_classifier_best.pth"
+  material_checkpoint: "checkpoints/material_classifier_best.pth"
+  color_reliable_threshold: 0.55
+  material_reliable_threshold: 0.55
+
+# Visibility / occlusion scoring
+visibility:
+  occlusion_threshold: 0.15
+
+# Occlusion edges (mask overlap + depth; smaller z = nearer / occluder)
+occlusion:
+  mode: nearest_behind
+  min_mask_overlap: 0.03
+  depth_min_separation: 0.01
+  mask_dilate_px: 5
+  score_min: 0.05
+
+# Uncertainty propagation
+uncertainty:
+  ece_bins: 10
+  shape_abstain_threshold: 0.45
+  color_abstain_threshold: 0.40
+  existence_abstain_threshold: 0.35
+
+# ── Spatial relation thresholds ───────────────────────────────────────────────
+scene_graph:
+  # Minimum 3D Euclidean distance to assign a spatial relation (avoids self-edges)
+  min_distance: 0.01
+  # Depth difference threshold to classify behind/front_of (in VGGT world units)
+  depth_threshold: 0.05
+  # Lateral offset threshold for left_of / right_of
+  lateral_threshold: 0.05
+  # 2D bbox IoU threshold to classify as overlap
+  overlap_iou_threshold: 0.15
+  # Occlusion: IoU above this + depth difference above this = occluded_by
+  occlusion_iou_threshold: 0.10
+  occlusion_depth_threshold: 0.05
+
+# ── Color classification (HSV ranges for CLEVR 8 colors) ─────────────────────
+# Format: [H_min, H_max, S_min, S_max, V_min, V_max]  (H: 0-179, S/V: 0-255 in OpenCV HSV)
+color_hsv_ranges:
+  red:    [[0, 10, 100, 255, 50, 255], [165, 179, 100, 255, 50, 255]]
+  green:  [[35, 85, 60, 255, 50, 255]]
+  blue:   [[90, 130, 80, 255, 50, 255]]
+  yellow: [[20, 35, 100, 255, 100, 255]]
+  purple: [[130, 165, 60, 255, 50, 255]]
+  cyan:   [[80, 100, 60, 255, 50, 255]]
+  brown:  [[5, 20, 60, 200, 50, 180]]
+  gray:   [[0, 179, 0, 50, 50, 220]]
+
+# ── Material classification ───────────────────────────────────────────────────
+material:
+  # Ratio of max to mean brightness in masked region; above this = metal (shiny)
+  shininess_threshold: 1.6
+  # Minimum standard deviation in value channel to confirm metal
+  std_threshold: 30

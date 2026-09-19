@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "masks",
+  "description": "Output of Stage 2 (SAM 2.1 segmentation).",
+  "type": "object",
+  "required": ["image_path", "image_size", "masks", "num_masks"],
+  "properties": {
+    "image_path":  { "type": "string" },
+    "image_size":  { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+    "masks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "confidence", "bbox", "area", "mask_path", "crop_path"],
+        "properties": {
+          "id":         { "type": "string" },
+          "label":      { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "bbox":       { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4,
+                          "description": "[x1, y1, x2, y2]" },
+          "area":       { "type": "integer", "minimum": 0, "description": "Mask area in pixels" },
+          "mask_path":  { "type": "string" },
+          "crop_path":  { "type": "string" },
+          "sam_score":  { "type": "number" }
+        }
+      }
+    },
+    "num_masks":   { "type": "integer", "minimum": 0 },
+    "model":       { "type": "string" },
+    "timestamp":   { "type": "string" }
+  }
+}

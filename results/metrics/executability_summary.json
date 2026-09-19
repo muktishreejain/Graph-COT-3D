@@ -1,0 +1,12 @@
+{
+  "graph_executability_pct": 100.0,
+  "reason_breakdown_pct": {
+    "Executable (success)": 100.0,
+    "Failure: missing nodes": 0.0,
+    "Failure: missing edges": 0.0,
+    "Failure: invalid topology": 0.0
+  },
+  "graph_fidelity_mean": 0.8068000000000001,
+  "fidelity_method": "measured",
+  "n_images_with_measured_fidelity": 500
+}

@@ -1,0 +1,26 @@
+Image,GT Graph,Predicted Graph,Fidelity (%),GED,Num Questions,Num Correct,Example Question,Predicted Answer,Ground Truth Answer
+image_000002,graphs/image_000002_gt.png,graphs/image_000002_pred.png,100.0000,0.0000,20,20,How many objects are to the left of the purple cube?,6,6
+image_000162,graphs/image_000162_gt.png,graphs/image_000162_pred.png,100.0000,0.0000,20,20,How many objects are to the left of the blue cylinder?,0,0
+image_000315,graphs/image_000315_gt.png,graphs/image_000315_pred.png,100.0000,0.0000,20,20,How many objects are to the left of the purple sphere?,1,1
+image_000410,graphs/image_000410_gt.png,graphs/image_000410_pred.png,100.0000,0.0000,20,20,How many objects are to the left of the purple cube?,0,0
+image_000146,graphs/image_000146_gt.png,graphs/image_000146_pred.png,100.0000,2.0000,20,20,How many objects are to the left of the gray cube?,5,5
+image_000472,graphs/image_000472_gt.png,graphs/image_000472_pred.png,100.0000,10.0000,20,20,How many objects are to the left of the blue sphere?,1,1
+image_000172,graphs/image_000172_gt.png,graphs/image_000172_pred.png,100.0000,26.0000,20,20,How many objects are to the left of the purple cylinder?,1,1
+image_000004,graphs/image_000004_gt.png,graphs/image_000004_pred.png,95.0000,12.0000,20,19,How many objects are to the left of the red sphere?,1,1
+image_000024,graphs/image_000024_gt.png,graphs/image_000024_pred.png,90.0000,3.0000,20,18,How many objects are to the left of the purple cylinder?,4,3
+image_000059,graphs/image_000059_gt.png,graphs/image_000059_pred.png,90.0000,17.0000,20,18,How many objects are to the left of the blue sphere?,0,0
+image_000191,graphs/image_000191_gt.png,graphs/image_000191_pred.png,90.0000,39.0000,20,18,How many objects are to the left of the purple sphere?,8,7
+image_000330,graphs/image_000330_gt.png,graphs/image_000330_pred.png,85.0000,7.0000,20,17,How many objects are to the left of the green cylinder?,5,5
+image_000345,graphs/image_000345_gt.png,graphs/image_000345_pred.png,85.0000,28.0000,20,17,How many objects are to the left of the red cylinder?,4,3
+image_000072,graphs/image_000072_gt.png,graphs/image_000072_pred.png,80.0000,5.0000,20,16,How many objects are to the left of the cyan cube?,1,1
+image_000482,graphs/image_000482_gt.png,graphs/image_000482_pred.png,80.0000,16.0000,20,16,How many objects are to the left of the cyan cube?,6,5
+image_000430,graphs/image_000430_gt.png,graphs/image_000430_pred.png,80.0000,30.0000,20,16,How many objects are to the left of the yellow sphere?,1,1
+image_000210,graphs/image_000210_gt.png,graphs/image_000210_pred.png,75.0000,5.0000,20,15,How many objects are to the left of the brown cylinder?,2,1
+image_000333,graphs/image_000333_gt.png,graphs/image_000333_pred.png,75.0000,20.0000,20,15,How many objects are to the left of the purple sphere?,1,1
+image_000077,graphs/image_000077_gt.png,graphs/image_000077_pred.png,75.0000,60.0000,20,15,How many objects are to the left of the blue sphere?,7,7
+image_000032,graphs/image_000032_gt.png,graphs/image_000032_pred.png,70.0000,14.0000,20,14,How many objects are to the left of the cyan cylinder?,7,6
+image_000495,graphs/image_000495_gt.png,graphs/image_000495_pred.png,65.0000,6.0000,20,13,How many objects are to the left of the cyan cube?,4,3
+image_000132,graphs/image_000132_gt.png,graphs/image_000132_pred.png,60.0000,9.0000,20,12,How many objects are to the left of the yellow cube?,4,3
+image_000214,graphs/image_000214_gt.png,graphs/image_000214_pred.png,55.0000,12.0000,20,11,How many objects are to the left of the yellow sphere?,3,2
+image_000136,graphs/image_000136_gt.png,graphs/image_000136_pred.png,35.0000,9.0000,20,7,How many objects are to the left of the gray sphere?,3,2
+image_000101 F,graphs/image_000101_F_gt.png,graphs/image_000101_F_pred.png,5.0000,11.0000,20,1,How many objects are to the left of the yellow sphere?,0,2

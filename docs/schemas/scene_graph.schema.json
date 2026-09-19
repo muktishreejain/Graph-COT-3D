@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "scene_graph",
+  "description": "Output of Stage 5 (3D scene graph with NetworkX).",
+  "type": "object",
+  "required": ["image_path", "nodes", "edges", "num_nodes", "num_edges"],
+  "properties": {
+    "image_path": { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "color", "shape", "material", "centroid", "extent", "visibility", "bbox"],
+        "properties": {
+          "id":           { "type": "string" },
+          "label":        { "type": "string" },
+          "color":        { "type": "string", "enum": ["red","green","blue","yellow","purple","cyan","brown","gray","unknown"] },
+          "shape":        { "type": "string", "enum": ["cube","sphere","cylinder","unknown"] },
+          "material":     { "type": "string", "enum": ["rubber","metal","unknown"] },
+          "centroid":     { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "extent":       { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "visibility":   { "type": "number", "minimum": 0, "maximum": 1 },
+          "bbox":         { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "clip_embedding": {
+            "oneOf": [
+              { "type": "array", "items": { "type": "number" } },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "relation", "features"],
+        "properties": {
+          "source":   { "type": "string" },
+          "target":   { "type": "string" },
+          "relation": { "type": "string", "enum": ["behind","front_of","left_of","right_of","overlap","occluded_by","near"] },
+          "features": {
+            "type": "object",
+            "required": ["distance", "depth_difference", "overlap_ratio", "occlusion_score", "relative_angle"],
+            "properties": {
+              "distance":         { "type": "number" },
+              "depth_difference": { "type": "number" },
+              "overlap_ratio":    { "type": "number", "minimum": 0, "maximum": 1 },
+              "occlusion_score":  { "type": "number", "minimum": 0, "maximum": 1 },
+              "relative_angle":   { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "num_nodes":    { "type": "integer", "minimum": 0 },
+    "num_edges":    { "type": "integer", "minimum": 0 },
+    "graph_image":  { "type": "string" },
+    "timestamp":    { "type": "string" }
+  }
+}

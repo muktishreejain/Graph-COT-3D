@@ -1,0 +1,36 @@
+{
+  "eval_dir": "outputs\\cogent_spatialocc_10k\\full",
+  "dataset": "clevr",
+  "split": "val",
+  "num_images": 0,
+  "gt_counts": {
+    "left_of": 0,
+    "right_of": 0,
+    "front_of": 0,
+    "behind": 0,
+    "occluded": 0
+  },
+  "pred_counts": {
+    "left_of": 0,
+    "right_of": 0,
+    "front_of": 0,
+    "behind": 0,
+    "occluded": 0
+  },
+  "gt_percent": {
+    "left_of": 0.0,
+    "right_of": 0.0,
+    "front_of": 0.0,
+    "behind": 0.0,
+    "occluded": 0.0
+  },
+  "pred_percent": {
+    "left_of": 0.0,
+    "right_of": 0.0,
+    "front_of": 0.0,
+    "behind": 0.0,
+    "occluded": 0.0
+  },
+  "gt_total_edges": 0,
+  "pred_total_edges": 0
+}

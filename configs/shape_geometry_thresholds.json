@@ -1,0 +1,15 @@
+{
+  "z_collapsed_max": 0.42,
+  "cylinder_min_z_xy": 1.15,
+  "sphere_z_xy_min": 0.9171,
+  "sphere_z_xy_max": 1.1048,
+  "strong_classifier_margin": 0.5,
+  "strong_classifier_confidence": 0.8,
+  "ambiguous_margin": 0.18,
+  "reliable_margin": 0.2,
+  "rescue_margin": 0.12,
+  "min_geom_reliability_override": 0.85,
+  "min_geom_reliability_rescue": 0.85,
+  "n_calibration_samples": 1200,
+  "calibration_source": "clevr_nominal_monte_carlo"
+}
