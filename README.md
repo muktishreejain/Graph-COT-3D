@@ -326,8 +326,9 @@ your research, please cite our associated paper:
 ```bibtex
 @misc{graphspar3d2026,
   title  = {{GraphSpaR3D}: Neuro-Symbolic {3D} Scene Graph Spatial Reasoning for Explainable Visual Question Answering},
-  author = {{Raksa Ruba S} and Jain, Mukti Shree and Nambiar, Athira},
+  author = {{Raksa Ruba S} and {Mukti Shree Jain}  and Athira M Nambiar },
   year   = {2026},
+  Conference = {CVIP}
   note   = {Preprint}
 }
 ```
