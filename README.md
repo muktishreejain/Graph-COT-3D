@@ -34,8 +34,7 @@ SRM Institute of Science and Technology, Kattankulathur 603203, Tamil Nadu, Indi
 14. [Checkpoints](#checkpoints)
 15. [Qualitative results](#qualitative-results)
 16. [Citation](#citation)
-17. [License](#license)
-18. [Acknowledgements](#acknowledgements)
+17. [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -336,23 +335,13 @@ your research, please cite our associated paper:
 GitHub also offers this entry through the *Cite this repository* button, which is generated from
 [`CITATION.cff`](CITATION.cff).
 
-**Academic credit.** Citation is a scholarly expectation, not a condition of the software license
-(see [License](#license)). We ask that you:
+**Academic credit.** Citation is a scholarly expectation, not a condition of the software license. We ask that you:
 
 - cite the paper whenever you use the GraphSpaR3D method, the CLEVR-SpatialOcc-10K benchmark, or
   results obtained with this code;
 - state in your paper or documentation that modifications or extensions build on GraphSpaR3D;
 - name this implementation as the source when you report numbers reproduced with it;
 - do not present the GraphSpaR3D architecture, methodology or benchmark as your own work.
-
-## License
-
-**The license has not been chosen yet.** It is awaiting a decision by the authors and their
-institution. Until a `LICENSE` file is added to this repository, no license is granted: all rights
-are reserved by the authors, and the code is shared for reading and academic review.
-
-Third-party components keep their own licenses. These include SAM 2.1, VGGT, DINOv2 and
-Qwen2.5-VL, and CLEVR (CC BY 4.0).
 
 ## Acknowledgements
 
