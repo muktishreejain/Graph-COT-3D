@@ -5,6 +5,8 @@ message: >-
 title: "GraphSpaR3D: Neuro-Symbolic 3D Scene Graph Spatial Reasoning for Explainable Visual Question Answering"
 type: software
 version: 1.0.0
+# Author order and names follow the paper. The split of "Raksa Ruba S" into given and family
+# names is provisional and awaits confirmation from the authors.
 authors:
   - given-names: Raksa Ruba
     family-names: S
@@ -25,7 +27,8 @@ keywords:
   - counterfactual reasoning
   - CLEVR
 preferred-citation:
-  type: conference-paper
+  type: generic
+  status: preprint
   title: "GraphSpaR3D: Neuro-Symbolic 3D Scene Graph Spatial Reasoning for Explainable Visual Question Answering"
   authors:
     - given-names: Raksa Ruba
@@ -34,8 +37,5 @@ preferred-citation:
       family-names: Jain
     - given-names: Athira
       family-names: Nambiar
-  collection-title: "International Conference on Computer Vision and Image Processing (CVIP 2026)"
-  conference:
-    name: "International Conference on Computer Vision and Image Processing (CVIP)"
   year: 2026
-  notes: "To appear."
+  notes: "Preprint. Venue, DOI and URL pending."

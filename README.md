@@ -1,8 +1,7 @@
 # GraphSpaR3D: Neuro-Symbolic 3D Scene Graph Spatial Reasoning for Explainable Visual Question Answering
 
-**Official implementation.** The paper was accepted at the International Conference on Computer
-Vision and Image Processing (CVIP 2026). Proceedings details (volume, pages, DOI) will be added
-when they are published.
+**Official implementation.** Publication status: **preprint**. The venue, DOI and paper link will
+be added once they are final.
 
 **Raksa Ruba S**<sup>1</sup>, **Mukti Shree Jain**<sup>2</sup>, **Athira Nambiar**<sup>3,\*</sup>
 
@@ -226,7 +225,7 @@ Each run writes the following files:
 
 ## Results reported in the paper
 
-These numbers are copied from the camera-ready paper. Its evaluation protocol: predicted nodes are
+These numbers are copied from the paper. Its evaluation protocol: predicted nodes are
 matched one-to-one to ground-truth objects by greedy nearest-centre matching within 28 px, and QA
 accuracy compares program execution on the predicted graph with execution on the ground-truth graph.
 
@@ -316,12 +315,11 @@ If you use this repository, our proposed architecture, methodology, or experimen
 your research, please cite our associated paper:
 
 ```bibtex
-@inproceedings{graphspar3d2026,
-  title     = {{GraphSpaR3D}: Neuro-Symbolic {3D} Scene Graph Spatial Reasoning for Explainable Visual Question Answering},
-  author    = {{Raksa Ruba S} and Jain, Mukti Shree and Nambiar, Athira},
-  booktitle = {International Conference on Computer Vision and Image Processing (CVIP)},
-  year      = {2026},
-  note      = {To appear}
+@misc{graphspar3d2026,
+  title  = {{GraphSpaR3D}: Neuro-Symbolic {3D} Scene Graph Spatial Reasoning for Explainable Visual Question Answering},
+  author = {{Raksa Ruba S} and Jain, Mukti Shree and Nambiar, Athira},
+  year   = {2026},
+  note   = {Preprint}
 }
 ```
 

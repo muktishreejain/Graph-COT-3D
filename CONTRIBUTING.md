@@ -1,7 +1,7 @@
 # Contributing
 
 Thank you for your interest in GraphSpaR3D. This repository is the reference implementation of a
-published paper. Our first priority is that it keeps reproducing the reported results, so changes
+research paper. Our first priority is that it keeps reproducing the reported results, so changes
 that would alter those results are handled carefully (see below).
 
 ## Reporting issues
