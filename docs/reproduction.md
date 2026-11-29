@@ -16,7 +16,7 @@ Commands assume the installation in [installation.md](installation.md), the data
 | Table 5: component ablation | 80.83 → 88.99 → 89.01 → 89.01 | replay re-run from stored pre-filter snapshots | **identical** (all rows; 9,980 / 9,980 predictions per row) |
 | Fig. 4: graph sparsification | e.g. 55.94 / 56.74 at 75% | ablation re-run on the stored final graphs | **identical** (all ten bars) |
 | Parser-only accuracy (Sec. 3.3) | 35.4 / 35.5 | parser replay on the stored final graphs | **identical**: 35.37 / 35.46 |
-| Shape head crop accuracy | 97.02 (not in the paper) | see §7 | see §7 |
+| Shape head crop accuracy | 97.02 (not in the paper) | paper checkpoint re-evaluated on the 97,358 CLEVR-val crops | **identical**: 97.02%, same per-class precision and recall |
 | Fig. 2: GED / fidelity examples | qualitative | not re-run | — |
 | Fig. 3: VLM comparison | qualitative | produced outside this repository | not reproducible here |
 | Table 6: comparison with MDETR / IPRM / LR-Capsule | values from the original papers | not run (the paper reports published numbers) | — |
@@ -216,8 +216,9 @@ python tools/train/train_shape_classifier.py --epochs 20 --batch_size 64 --lr 1e
 python tools/train/evaluate_shape_classifier.py --checkpoint checkpoints/shape_classifier_best.pth
 ```
 
-The paper checkpoint's stored report (`checkpoints/eval_report.json`) gives 97.02% accuracy on
-97,358 CLEVR-val crops. Re-training was not repeated for this release. See
+Re-evaluating the paper checkpoint with this release gave 97.02% accuracy on the 97,358 CLEVR-val
+crops, the same as its stored report (per-class F1: cube 0.969, sphere 0.976, cylinder 0.966).
+Re-training was not repeated for this release. See
 [training.md](training.md) for the model-selection caveat.
 
 ## 8. Items that cannot be reproduced from this repository
