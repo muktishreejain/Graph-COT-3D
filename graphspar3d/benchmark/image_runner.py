@@ -1,4 +1,4 @@
-"""Run Raksa pipeline + reasoning for one CLEVR image."""
+"""Run the GraphSpaR3D pipeline + reasoning for one CLEVR image."""
 
 from __future__ import annotations
 

@@ -167,7 +167,7 @@ outputs/run_XXXXX/
 
 ```powershell
 conda activate final_full_pipeline
-cd d:\raksa\ECCV\FINAL_FULL_PIPELINE
+cd <repository-root>
 
 # Full pipeline (needs ~8GB+ free VRAM for VGGT)
 python main.py --image data/test.png --device cuda

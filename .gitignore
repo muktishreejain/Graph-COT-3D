@@ -15,9 +15,9 @@ __pycache__/
 build/
 dist/
 
-# Large model weights / checkpoints (whole directory skipped outright — no
-# negated exceptions here, so git never has to recurse into it to check them)
-checkpoints/
+# Large model weights / checkpoints (only the README is tracked)
+checkpoints/*
+!checkpoints/README.md
 # Pre-release checkpoint location (kept as a fallback by graphspar3d.utils.checkpoint_paths)
 models/checkpoints/
 

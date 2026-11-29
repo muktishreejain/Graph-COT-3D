@@ -34,7 +34,7 @@ Phase-1 inference previously used **mask-composited crops** (`use_crop_hygiene` 
    - Removed `shape → cube` fallback in `attribute_classifier.py`.
 
 5. **Legacy paths inactive**  
-   - Checkpoint: `D:\raksa\ECCV\FINAL_FULL_PIPELINE\checkpoints\shape_classifier_best.pth` (exists=True).  
+   - Checkpoint: `checkpoints/shape_classifier_best.pth` (exists=True).  
    - `shape_prototypes.npz` / `shape_head.pt` not loaded at inference.
 
 ### Why obj_02 / obj_05 / obj_06 fail (classifier-level, not scene hardcoding)
@@ -57,9 +57,9 @@ Phase-1 inference previously used **mask-composited crops** (`use_crop_hygiene` 
 
 ```json
 {
-  "path": "D:\\raksa\\ECCV\\FINAL_FULL_PIPELINE\\checkpoints\\shape_classifier_best.pth",
+  "path": "checkpoints/shape_classifier_best.pth",
   "exists": true,
-  "expected": "D:\\raksa\\ECCV\\FINAL_FULL_PIPELINE\\checkpoints\\shape_classifier_best.pth",
+  "expected": "checkpoints/shape_classifier_best.pth",
   "matches_expected": true
 }
 ```

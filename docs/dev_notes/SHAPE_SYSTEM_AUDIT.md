@@ -4,8 +4,8 @@
 
 ```json
 {
-  "clevr_root": "D:\\raksa\\ECCV\\FINAL_FULL_PIPELINE\\data\\CLEVR_v1.0",
-  "output": "D:\\raksa\\ECCV\\FINAL_FULL_PIPELINE\\datasets\\clevr_shapes",
+  "clevr_root": "data/CLEVR_v1.0",
+  "output": "datasets/clevr_shapes",
   "max_scenes": null,
   "splits": {
     "train": {

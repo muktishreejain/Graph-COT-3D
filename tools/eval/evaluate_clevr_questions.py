@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CLEVR evaluation: run Raksa pipeline per image, graph reasoning per question, grade vs GT.
+CLEVR-SpatialOcc-10K evaluation: run the GraphSpaR3D pipeline per image, graph reasoning per question, grade vs GT.
 """
 
 from __future__ import annotations
@@ -269,7 +269,7 @@ def _limit_questions(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Evaluate Raksa on CLEVR VQA")
+    parser = argparse.ArgumentParser(description="Evaluate GraphSpaR3D on CLEVR-SpatialOcc-10K (gold-program execution on predicted scene graphs)")
     parser.add_argument("--dataset", choices=("clevr", "cogent"), default="clevr")
     parser.add_argument("--split", default=None, help="Split name (default from configs/clevr.yaml)")
     parser.add_argument("--run_tag", default=None, help="Ablation label (default: baseline)")

@@ -1,5 +1,10 @@
 # Qualitative Scene Graph Examples
 
+> The per-image diagrams in `graphs/` are not tracked in git because they are large. Regenerate
+> them, together with this table, after a CLEVR-SpatialOcc-10K evaluation run:
+> `python tools/paper/generate_qualitative_examples.py --root outputs/clevr_spatialocc_10k/full --n 25 --output-dir results/qualitative_examples`.
+> The combined panel is tracked as `qualitative_panel.png`.
+
 25 images sampled at even percentile intervals of the fidelity distribution (not cherry-picked). Dataset-wide correlation between fidelity and GED across all 500 images: **r = -0.153** (weak) -- these examples illustrate individual cases, not a strong universal trend.
 
 | Image | GT Graph | Predicted Graph | Fidelity | GED | Predicted Answer | Ground Truth |
