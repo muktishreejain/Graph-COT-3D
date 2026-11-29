@@ -70,14 +70,19 @@ def test_decide_shape_geometry_override_for_obj06_like_case():
 
 
 def test_decide_shape_abstains_for_obj02_like_case():
+    """Low-confidence case: the decision is recorded as an abstention, but the classifier argmax is
+    returned as the label (flagged unreliable, uniform probabilities). This is the behaviour used for
+    the paper's results; an earlier version returned the label "unknown"."""
     thresholds = ShapeGeometryThresholds(z_collapsed_max=0.38)
     clf_probs = {"cube": 0.55, "sphere": 0.09, "cylinder": 0.36}
     extent = [0.114504, 0.114237, 0.042595]
-    shape, _, reliable, source, _, trace = decide_shape(clf_probs, extent, 0.92, thresholds=thresholds)
-    assert shape == "unknown"
+    shape, _, reliable, source, probs, trace = decide_shape(clf_probs, extent, 0.92, thresholds=thresholds)
+    assert shape == "cube"
+    assert trace["classifier_argmax"] == "cube"
     assert source == "abstained_low_confidence"
     assert reliable is False
     assert trace["decision"] == "abstained_low_confidence"
+    assert len(set(probs.values())) == 1  # uniform: no shape is preferred
 
 
 def test_classifier_strong_branch():

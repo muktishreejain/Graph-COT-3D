@@ -34,6 +34,11 @@ def is_spatial_program(program: List[dict]) -> bool:
         "unique",
         "scene",
     }
+    # Official CLEVR programs pass arguments in `value_inputs` (e.g. filter_color + ["red"]) and are
+    # executed by the generic CLEVR interpreter. Benchmark (CLEVR-SpatialOcc-10K) programs encode
+    # them in the function name (e.g. filter_red_cube, relate_left_of) and never use value_inputs.
+    if any(step.get("value_inputs") for step in program):
+        return False
     for step in program:
         fn = str(step.get("function", ""))
         if fn.startswith("relate_") or fn.startswith("filter_") or fn in spatial_ops:

@@ -115,7 +115,7 @@ The shape head can be trained from scratch with [training.md](training.md).
 
 ```bash
 python tools/setup/validate_checkpoints.py      # reports which checkpoints were found
-python -m pytest tests -q                        # unit/regression tests (CPU)
+python -m pytest tests -q                        # unit/regression tests (CPU); see docs/testing.md
 python tools/run_pipeline.py --image examples/images/clevr_sample_1.png --no_qwen
 ```
 

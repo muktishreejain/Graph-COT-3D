@@ -221,6 +221,7 @@ Each run writes the following files:
 | `spatial_ceiling.json` | GT-graph vs predicted-graph accuracy |
 | `final_report.md` | human-readable summary |
 
+Run the tests with `python -m pytest tests -q` (see [docs/testing.md](docs/testing.md)).
 [docs/evaluation.md](docs/evaluation.md) defines every metric and lists the scene-graph quality
 (GED / fidelity), Graph-CoT and parser-only evaluations.
 

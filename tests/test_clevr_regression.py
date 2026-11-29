@@ -16,6 +16,8 @@ SCENE_ROOT = ROOT / "outputs" / "clevr_test"
 
 
 def _load_val_questions() -> list:
+    if not CLEVR_VAL.is_file():
+        pytest.skip(f"CLEVR val questions not found: {CLEVR_VAL}")
     with open(CLEVR_VAL, encoding="utf-8") as f:
         return json.load(f)["questions"]
 
