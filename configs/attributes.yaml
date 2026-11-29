@@ -4,7 +4,7 @@ attributes:
   small_bbox_ratio: 0.65
   color_backend: hsv
   shape_backend: clevr_dinov2
-  dinov2_path: models/checkpoints/dinov2
+  dinov2_path: checkpoints/dinov2_vitb14
   shape_checkpoint: checkpoints/shape_classifier_best.pth
   use_crop_hygiene: true
   # scene_bbox = training-aligned (raw scene window, matches create_clevr_shape_dataset.py)

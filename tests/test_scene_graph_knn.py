@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import networkx as nx
 
-from graph.scene_graph_builder import _prune_knn_spatial_edges
+from graphspar3d.psg3d.graph.scene_graph_builder import _prune_knn_spatial_edges
 
 
 def test_knn_prune_reduces_edge_count():

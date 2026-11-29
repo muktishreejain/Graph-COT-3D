@@ -1,1 +1,0 @@
-"""CLEVR evaluation helpers."""

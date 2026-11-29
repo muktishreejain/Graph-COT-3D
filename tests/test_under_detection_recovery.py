@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from models.sam2_amg import Sam2AmgDiscovery, _MaskRecord
+from graphspar3d.musep.models.sam2_amg import Sam2AmgDiscovery, _MaskRecord
 
 
 def test_depth_gap_cc_recovery_adds_in_sparse_cell():

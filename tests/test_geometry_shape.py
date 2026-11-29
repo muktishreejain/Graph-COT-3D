@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import numpy as np
 
-from perception.extent_utils import extent_profile_hint, is_z_collapsed, shape_from_extent, z_xy_axis_ratio
-from perception.fusion import compute_shape_reliable, decide_shape, normalize_probs
-from perception.geometry_shape import classify_shape_from_pointcloud
-from perception.mask_shape import analyze_mask_shape, disambiguate_circular_top
-from perception.shape_thresholds import ShapeGeometryThresholds
-from perception.size_estimator import estimate_size_confidence
+from graphspar3d.musep.perception.extent_utils import extent_profile_hint, is_z_collapsed, shape_from_extent, z_xy_axis_ratio
+from graphspar3d.musep.perception.fusion import compute_shape_reliable, decide_shape, normalize_probs
+from graphspar3d.musep.perception.geometry_shape import classify_shape_from_pointcloud
+from graphspar3d.musep.perception.mask_shape import analyze_mask_shape, disambiguate_circular_top
+from graphspar3d.musep.perception.shape_thresholds import ShapeGeometryThresholds
+from graphspar3d.musep.perception.size_estimator import estimate_size_confidence
 
 
 def _sphere_points(n: int = 600, radius: float = 0.5) -> np.ndarray:

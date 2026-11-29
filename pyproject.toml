@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphspar3d"
+version = "1.0.0"
+description = "GraphSpaR3D: Neuro-Symbolic 3D Scene Graph Spatial Reasoning for Explainable Visual Question Answering"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+authors = [
+  { name = "Raksa Ruba S" },
+  { name = "Mukti Shree Jain" },
+  { name = "Athira Nambiar" },
+]
+# Runtime dependencies are pinned in requirements.txt / environment.yml (PyTorch must be
+# installed first from the CUDA wheel index).
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.5", "pre-commit>=3.5"]
+
+[tool.setuptools.packages.find]
+include = ["graphspar3d*"]
+
+[tool.setuptools.package-data]
+"graphspar3d.explain" = ["prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

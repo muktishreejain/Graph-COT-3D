@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from perception.dedup import GraphAwareDedupConfig, graph_aware_deduplicate_objects
+from graphspar3d.musep.perception.dedup import GraphAwareDedupConfig, graph_aware_deduplicate_objects
 
 
 def _disk_mask(h: int, w: int, cy: int, cx: int, r: int) -> np.ndarray:

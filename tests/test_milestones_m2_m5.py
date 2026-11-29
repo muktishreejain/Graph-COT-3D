@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from graph.node_identity import harmonize_scene_graph, renumber_nodes_by_position
-from perception.phantom_filter import PhantomFilterConfig, is_harmful_phantom, reject_harmful_phantoms
-from perception.shape_cylinder_guard import apply_cylinder_confusion_guard
+from graphspar3d.psg3d.graph.node_identity import harmonize_scene_graph, renumber_nodes_by_position
+from graphspar3d.musep.perception.phantom_filter import PhantomFilterConfig, is_harmful_phantom, reject_harmful_phantoms
+from graphspar3d.musep.perception.shape_cylinder_guard import apply_cylinder_confusion_guard
 
 
 def test_phantom_filter_rejects_small_low_compact_crowded():
@@ -97,7 +97,7 @@ def test_node_identity_harmonize_and_renumber():
 
 def test_node_identity_offset_after_filter_removal():
     """obj_00 removed by filter → contiguous renumber restores scene-step identity."""
-    from graph.node_identity import apply_node_harmonization, expected_node_ids, needs_contiguous_renumber
+    from graphspar3d.psg3d.graph.node_identity import apply_node_harmonization, expected_node_ids, needs_contiguous_renumber
 
     graph = {
         "nodes": [
@@ -113,7 +113,7 @@ def test_node_identity_offset_after_filter_removal():
 
 
 def test_remap_shape_debug_after_renumber():
-    from graph.node_identity import remap_shape_debug
+    from graphspar3d.psg3d.graph.node_identity import remap_shape_debug
 
     shape_debug = {
         "objects": [

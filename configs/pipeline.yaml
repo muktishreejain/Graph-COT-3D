@@ -65,13 +65,7 @@ stage04_mask_projection:
   fallback_to_2d: true
 
 stage05_scene_graph:
-  # backend: "heuristic" (default, unchanged) or "ordspar" (trainable
-  # RelationAwareGraphTransformer, see ordspar/). ordspar_checkpoint is
-  # required for real results — without it, randomly-initialized weights
-  # are used (see train_ordspar.py once Stage 8 lands).
   backend: "heuristic"
-  ordspar_checkpoint: null
-  ordspar_device: "cuda"
   graph_layout: "spring"
   figure_dpi: 300
   figure_size: [14, 10]

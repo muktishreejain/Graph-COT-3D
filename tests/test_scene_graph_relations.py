@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from graph.scene_graph_builder import (
+from graphspar3d.psg3d.graph.scene_graph_builder import (
     SceneGraphBuilder,
     SceneGraphRelationConfig,
     _dense_directional_edges_for_ordered_pair,

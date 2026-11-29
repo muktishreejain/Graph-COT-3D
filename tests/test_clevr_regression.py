@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from reasoning.graph_reasoner import GraphReasoner
-from reasoning.query_parser import ast_to_program_str, parse_question
+from graphspar3d.symgrap.graph_reasoner import GraphReasoner
+from graphspar3d.symgrap.query_parser import ast_to_program_str, parse_question
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).resolve().parents[1]
 CLEVR_VAL = ROOT / "data" / "CLEVR_v1.0" / "questions" / "CLEVR_val_questions.json"
 SCENE_ROOT = ROOT / "outputs" / "clevr_test"
 

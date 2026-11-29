@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from models.sam2_amg import (
+from graphspar3d.musep.models.sam2_amg import (
     _color_cluster_split_mask,
     _connected_component_splits,
     _mask_may_contain_multiple,

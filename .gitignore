@@ -5,19 +5,30 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Local Claude Code tool-permission settings (personal, not project config)
-.claude/settings.local.json
+# Local tool settings / editor state
+.claude/
+.vscode/
+.idea/
+
+# Packaging
+*.egg-info/
+build/
+dist/
 
 # Large model weights / checkpoints (whole directory skipped outright — no
 # negated exceptions here, so git never has to recurse into it to check them)
 checkpoints/
+# Pre-release checkpoint location (kept as a fallback by graphspar3d.utils.checkpoint_paths)
+models/checkpoints/
 
 # Raw datasets (CLEVR / CLEVR-CoGenT — not ours to redistribute)
 data/CLEVR_v1.0/
 data/CLEVR_CoGenT_v1.0/
+data/*
+!data/README.md
 
 # Generated shape-classifier training crops (~550K images; regenerable via
-# scripts/create_clevr_shape_dataset.py). Keep the small stats summary.
+# tools/train/create_clevr_shape_dataset.py). Keep the small stats summary.
 datasets/clevr_shapes/train/
 datasets/clevr_shapes/val/
 

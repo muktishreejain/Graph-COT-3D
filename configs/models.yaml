@@ -15,7 +15,7 @@ sam2:
 
 # Stage 2: DINOv2 shape classifier
 dinov2:
-  path: "models/checkpoints/dinov2"
+  path: "checkpoints/dinov2_vitb14"
   model_id: "facebook/dinov2-base"
 
 # Stage 3: VGGT point map

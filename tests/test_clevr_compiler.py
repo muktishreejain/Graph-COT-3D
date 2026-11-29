@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from reasoning.graph_reasoner import GraphReasoner
-from reasoning.query_parser import ast_to_program_str, parse_question
+from graphspar3d.symgrap.graph_reasoner import GraphReasoner
+from graphspar3d.symgrap.query_parser import ast_to_program_str, parse_question
 
-CLEVR_RESULTS = Path(__file__).parent.parent / "outputs" / "clevr_test" / "clevr_results.json"
-SCENE_GRAPHS = Path(__file__).parent.parent / "outputs" / "clevr_test"
+CLEVR_RESULTS = Path(__file__).resolve().parents[1] / "outputs" / "clevr_test" / "clevr_results.json"
+SCENE_GRAPHS = Path(__file__).resolve().parents[1] / "outputs" / "clevr_test"
 
 
 def _load_failures(limit: int = 30) -> list[dict]:
@@ -152,8 +152,8 @@ def test_compiler_coverage_improved():
 
 
 def test_relate_traversal_ops_exist():
-    from reasoning.graph_executor import GraphExecutor
-    from reasoning.query_parser import QueryNode
+    from graphspar3d.symgrap.graph_executor import GraphExecutor
+    from graphspar3d.symgrap.query_parser import QueryNode
 
     for rel in ("front_of", "behind", "left_of", "right_of"):
         ast = QueryNode(
