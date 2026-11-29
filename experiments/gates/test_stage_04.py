@@ -10,8 +10,8 @@ Gate criteria:
     ✓  objects_3d_vis.png written
 
 Usage:
-    conda activate final_full_pipeline
-    cd FINAL_FULL_PIPELINE
+    conda activate graphspar3d
+    cd <repository-root>
     python experiments/gates/test_stage_04.py --masks_json outputs/.../masks.json
                                      --point_map  outputs/.../point_map.npz
                                      --image      path/to/image.png

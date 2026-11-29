@@ -1,4 +1,4 @@
-# FINAL_FULL_PIPELINE — CLEVR Dataset Configuration
+# GraphSpaR3D — CLEVR Dataset Configuration
 # ===================================================
 
 dataset:
@@ -38,7 +38,7 @@ dataset:
     - "sphere"
     - "cylinder"
 
-  # Paths (relative to FINAL_FULL_PIPELINE/ or absolute)
+  # Paths (relative to the project root, or absolute)
   clevr_root: "data/CLEVR_v1.0"
   cogent_root: "data/CLEVR_CoGenT_v1.0"
   data_root: "data/CLEVR_v1.0"  # legacy alias

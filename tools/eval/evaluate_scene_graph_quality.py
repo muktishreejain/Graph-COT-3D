@@ -5,7 +5,7 @@ Computes Graph Edit Distance, a novel Scene Graph Consistency Score, symbolic
 executability/fidelity, and structural graph statistics for already-generated
 predicted scene graphs against ground-truth CLEVR scene graphs. Writes
 publication-ready figures (300 dpi), CSV/LaTeX tables, raw metrics JSON, and
-an auto-drafted CVIP/IEEE-style results subsection under results/.
+an auto-drafted conference-style results subsection under results/.
 
 No model is trained or run -- this script only reads existing scene graph
 JSON files from disk.

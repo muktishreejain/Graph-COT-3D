@@ -1,4 +1,4 @@
-# FINAL_FULL_PIPELINE — Architecture Reference
+# GraphSpaR3D — Architecture Reference (development notes)
 
 Single source of truth for the CLEVR-style neuro-symbolic 3D VQA perception stack (SAM2 → DINOv2 attributes → VGGT lifting → scene graph → downstream reasoning).
 
@@ -194,7 +194,7 @@ outputs/run_YYYYMMDD_HHMMSS/
 | `scripts/run_full_pipeline.py` | End-to-end with optional Qwen VQA |
 
 ```powershell
-conda activate final_full_pipeline
+conda activate graphspar3d
 python main.py --image data/test.png --device cuda
 python scripts/reapply_perception.py --run_dir outputs/run_<id>   # if VGGT step fails
 python scripts/shape_inference_audit.py --run_dir outputs/run_<id>
@@ -238,7 +238,7 @@ Phases 6–8 (dataset adapters, eval harness, `src/run.py`) remain planned.
 ## 12. Environment
 
 ```text
-conda env: final_full_pipeline
+conda env: graphspar3d
 GPU: CUDA (RTX 4060-class tested)
 CLEVR: data/CLEVR_v1.0/
 Test image: data/test.png

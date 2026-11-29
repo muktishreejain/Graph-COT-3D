@@ -1,4 +1,4 @@
-"""Auto-generated CVIP/IEEE-style results-section text summarizing all metrics."""
+"""Auto-generated conference-style results-section text summarizing all metrics."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ def generate_results_section(
     fidelity_method: str,
     graph_stats_summary,
 ) -> str:
-    """Build a CVIP-style "Scene Graph Quality Evaluation" subsection.
+    """Build a conference-style "Scene Graph Quality Evaluation" subsection.
 
     ``graph_stats_summary`` is the aggregate.graph_stats_summary_table()
     DataFrame, used to pull mean node/edge counts for predicted vs. GT graphs.

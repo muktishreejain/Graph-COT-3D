@@ -95,7 +95,7 @@ def run_pipeline(
 
     mgr = out or OutputManager.create(output_base)
     logger.info("=" * 70)
-    logger.info("FINAL_FULL_PIPELINE — SAM2-Centric Phase 1")
+    logger.info("GraphSpaR3D — perception and scene-graph construction")
     logger.info("Image : %s", image_path)
     logger.info("Output: %s", mgr.run_dir)
     logger.info("=" * 70)

@@ -1,4 +1,4 @@
-# FINAL_FULL_PIPELINE — Model Configuration (SAM2-Centric Phase 1)
+# GraphSpaR3D — Model Configuration
 
 offline:
   enabled: true

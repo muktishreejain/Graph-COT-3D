@@ -11,8 +11,8 @@ Gate criteria:
     ✓  masks_overlay.png written
 
 Usage:
-    conda activate final_full_pipeline
-    cd FINAL_FULL_PIPELINE
+    conda activate graphspar3d
+    cd <repository-root>
     python experiments/legacy/test_stage_02_detection_era.py --image path/to/clevr_image.png
 """
 

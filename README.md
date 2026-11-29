@@ -119,6 +119,7 @@ GraphSpaR3D/
 ├── examples/images/             # sample CLEVR renders (CC BY 4.0)
 ├── docs/                        # installation, data, method, training, evaluation, troubleshooting
 ├── results/                     # scene-graph quality tables and figures (GED / fidelity)
+├── datasets/clevr_shapes/       # shape-head crop statistics (crops are generated, not tracked)
 ├── checkpoints/                 # model weights (not tracked; see checkpoints/README.md)
 └── data/                        # CLEVR / CLEVR-CoGenT (not tracked; see data/README.md)
 ```

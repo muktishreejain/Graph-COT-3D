@@ -166,7 +166,7 @@ outputs/run_XXXXX/
 ## Commands
 
 ```powershell
-conda activate final_full_pipeline
+conda activate graphspar3d
 cd <repository-root>
 
 # Full pipeline (needs ~8GB+ free VRAM for VGGT)

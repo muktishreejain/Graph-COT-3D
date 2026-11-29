@@ -1,5 +1,5 @@
 """
-FINAL_FULL_PIPELINE — Graph Module
+GraphSpaR3D 3DPSG — Graph Module
 ====================================
 Builds a 3D scene graph (NetworkX) from Stage 4 object properties.
 

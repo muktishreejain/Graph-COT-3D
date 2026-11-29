@@ -10,8 +10,8 @@ Gate criteria:
     ✓  scene_graph_3d_front/back/left/right/top/isometric.png written
 
 Usage (defaults match the test_stage_* outputs):
-    conda activate final_full_pipeline
-    cd FINAL_FULL_PIPELINE
+    conda activate graphspar3d
+    cd <repository-root>
     python experiments/gates/test_visualization.py --image data/test.png
 """
 

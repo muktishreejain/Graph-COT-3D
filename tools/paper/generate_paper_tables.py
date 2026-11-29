@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate final ACCV/CVPR paper tables, figures, and statistical analysis.
+Generate paper tables, figures, and statistical analysis.
 
 Everything is computed directly from the newest evaluation outputs. No numeric
 value is hardcoded: every number written into a table, figure, or analysis
@@ -924,7 +924,7 @@ def validate_no_hardcoding(script_path: Path) -> List[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate ACCV/CVPR paper tables, figures, analysis")
+    parser = argparse.ArgumentParser(description="Generate paper tables, figures, analysis")
     parser.add_argument("--outputs-root", type=Path, default=PROJECT_ROOT / "outputs")
     parser.add_argument("--ablation-base", type=Path,
                         default=PROJECT_ROOT / "outputs" / "paper" / "ablation")

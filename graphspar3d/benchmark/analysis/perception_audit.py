@@ -475,7 +475,7 @@ def build_fix_plan(
     runtime_audit: dict,
 ) -> str:
     lines = [
-        "# Perception Fix Plan (ACCV)",
+        "# Perception Fix Plan",
         "",
         "## 1. Small-object root cause",
         "",
@@ -525,7 +525,7 @@ def build_fix_plan(
         "",
         "## Ranked fixes (expected accuracy gain)",
         "",
-        "| Priority | Fix | Expected gain | Safe pre-ACCV? | Retrain? |",
+        "| Priority | Fix | Expected gain | Safe before submission? | Retrain? |",
         "|----------|-----|---------------|----------------|----------|",
         "| 1 | Cache SAM2/VGGT/DINO across eval images | Runtime −50–60% (not accuracy) | Yes | No |",
         "| 2 | Calibrate `size_boundary` / fix small-object threshold (`size_score.py`, `_infer_lateral_size`) | Size +3–8% spatial | Yes | No |",

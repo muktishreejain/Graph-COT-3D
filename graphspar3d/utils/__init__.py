@@ -1,1 +1,1 @@
-"""Shared utilities for FINAL_FULL_PIPELINE."""
+"""Shared utilities for GraphSpaR3D."""

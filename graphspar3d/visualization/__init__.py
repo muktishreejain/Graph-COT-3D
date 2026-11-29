@@ -1,5 +1,5 @@
 """
-FINAL_FULL_PIPELINE — Visualization Module
+GraphSpaR3D — Visualization Module
 ===========================================
 Publication-quality figure generation for all Phase 1 stages.
 """

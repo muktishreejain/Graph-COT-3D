@@ -340,7 +340,7 @@ class PipelineVisualizer:
         )
         axes[5].axis("off")
 
-        fig.suptitle("FINAL_FULL_PIPELINE — Phase 1 Summary", fontsize=15, fontweight="bold")
+        fig.suptitle("GraphSpaR3D — Perception Summary", fontsize=15, fontweight="bold")
 
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)

@@ -11,8 +11,8 @@ Gate criteria:
     ✓  Edge features contain all required keys
 
 Usage:
-    conda activate final_full_pipeline
-    cd FINAL_FULL_PIPELINE
+    conda activate graphspar3d
+    cd <repository-root>
     python experiments/gates/test_stage_05.py --objects_3d outputs/.../objects_3d.json
                                      --stage2_dir  outputs/.../02_segmentation
                                      --image       path/to/image.png

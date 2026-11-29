@@ -64,7 +64,7 @@ def main() -> int:
         "--benchmark",
         choices=("spatialocc_10k",),
         default=None,
-        help="Generate ACCV CLEVR-SpatialOcc-10K benchmark (500×20 questions).",
+        help="Generate the CLEVR-SpatialOcc-10K benchmark (500×20 questions).",
     )
     parser.add_argument("--num_images", type=int, default=None)
     parser.add_argument("--questions_per_image", type=int, default=None)

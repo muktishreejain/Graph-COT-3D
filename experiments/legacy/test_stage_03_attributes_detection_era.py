@@ -8,8 +8,8 @@ Gate criteria:
     ✓  CLEVR vocabulary constraints satisfied
 
 Usage:
-    conda activate final_full_pipeline
-    cd FINAL_FULL_PIPELINE
+    conda activate graphspar3d
+    cd <repository-root>
     python experiments/legacy/test_stage_03_attributes_detection_era.py \\
         --image data/test.png \\
         --masks_json outputs/.../02_segmentation/masks.json \\

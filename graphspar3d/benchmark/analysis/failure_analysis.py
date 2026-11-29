@@ -618,7 +618,7 @@ def write_failure_report_md(report: dict, path: Path) -> None:
 
     lines.extend(["", "## Phase 5 — Architectural Options (if bugfixes insufficient)", ""])
     lines.extend([
-        "| Option | Est. Gain | Complexity | Training | ACCV fit |",
+        "| Option | Est. Gain | Complexity | Training | Paper fit |",
         "|--------|-----------|------------|----------|----------|",
         "| Probabilistic scene graphs | +2–4% | Medium | No | Good (uncertainty) |",
         "| Learned relation predictor | +3–6% | High | Yes | Strong novelty |",

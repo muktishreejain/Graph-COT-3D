@@ -498,7 +498,7 @@ def generate_spatialocc_10k_file(
         "name": BENCHMARK_NAME,
         "benchmark": "spatialocc_10k",
         "description": (
-            "ACCV benchmark: spatial + occlusion + counterfactual visibility questions. "
+            "CLEVR-SpatialOcc-10K: spatial + occlusion + counterfactual visibility questions. "
             "GT answers from CLEVR scene JSON only (never from perception pipeline)."
         ),
         "selection": f"first {num_images} val scenes sorted by image_index (deterministic)",
@@ -512,7 +512,7 @@ def generate_spatialocc_10k_file(
         "total_questions": len(all_questions),
         "total_images": len(scene_list),
         "gt_source": "CLEVR_val_scenes.json",
-        "intended_use": "ACCV paper spatial/occlusion/counterfactual evaluation",
+        "intended_use": "GraphSpaR3D spatial/occlusion/counterfactual evaluation",
     }
 
     out = {"meta": meta, "questions": all_questions}

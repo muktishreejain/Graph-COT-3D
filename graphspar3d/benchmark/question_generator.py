@@ -425,7 +425,7 @@ def generate_spatial_questions_file(
             },
             "total_questions": len(all_questions),
             "seed": seed,
-            "intended_use": "Spatial + occlusion evaluation for FINAL_FULL_PIPELINE.",
+            "intended_use": "Spatial + occlusion evaluation for GraphSpaR3D.",
         },
         "questions": all_questions,
     }
