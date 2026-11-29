@@ -36,7 +36,6 @@ SRM Institute of Science and Technology, Kattankulathur 603203, Tamil Nadu, Indi
 16. [Citation](#citation)
 17. [License](#license)
 18. [Acknowledgements](#acknowledgements)
-19. [Contact](#contact)
 
 ---
 
