@@ -366,9 +366,3 @@ This work builds on several open models and datasets:
 - [CLEVR and CLEVR-CoGenT](https://cs.stanford.edu/people/jcjohns/clevr/) (Johnson et al., CVPR 2017)
 
 We thank their authors for releasing them.
-
-## Contact
-
-For questions about the paper, contact the corresponding author, **Athira Nambiar**
-(athiram@srmist.edu.in). For problems with the code, please open an issue (see
-[CONTRIBUTING.md](CONTRIBUTING.md)).
