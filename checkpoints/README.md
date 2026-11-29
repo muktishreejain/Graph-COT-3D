@@ -7,7 +7,7 @@ This folder holds the model weights. Git ignores everything in it except this RE
 | `sam2/sam2.1_hiera_small.pt` | SAM 2.1 Hiera-Small | official SAM 2 release ([docs/installation.md](../docs/installation.md)) |
 | `vggt/` | VGGT-1B (Hugging Face cache, revision `860abec7937da0a4c03c41d3c269c366e82abdf9`) | `huggingface-cli download facebook/VGGT-1B --revision 860abec7937da0a4c03c41d3c269c366e82abdf9 --cache-dir checkpoints/vggt` |
 | `dinov2_vitb14/` | DINOv2 ViT-B/14 (`facebook/dinov2-base`, revision `f9e44c814b77203eaa57a6bdbbd535f21ede1415`) | `huggingface-cli download facebook/dinov2-base --revision f9e44c814b77203eaa57a6bdbbd535f21ede1415 --local-dir checkpoints/dinov2_vitb14` |
-| `qwen/Qwen2.5-VL-3B/` (optional) | Qwen2.5-VL-3B-Instruct | `huggingface-cli download Qwen/Qwen2.5-VL-3B-Instruct --local-dir checkpoints/qwen/Qwen2.5-VL-3B` |
+| `qwen/Qwen2.5-VL-3B/` | Qwen2.5-VL-3B-Instruct | `huggingface-cli download Qwen/Qwen2.5-VL-3B-Instruct --local-dir checkpoints/qwen/Qwen2.5-VL-3B` |
 | `shape_classifier_best.pth` | GraphSpaR3D shape head (linear, 768 → 3) | train it with [docs/training.md](../docs/training.md); the release download is pending |
 
 **Shape head used in the paper.** The checkpoint behind the reported results scores 97.02%
