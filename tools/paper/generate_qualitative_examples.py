@@ -9,7 +9,7 @@ manufacturing a cleaner trend than the data supports.
 
 Example
 -------
-    python generate_qualitative_examples.py --root outputs/clevr_spatialocc_10k/full \\
+    python tools/paper/generate_qualitative_examples.py --root outputs/clevr_spatialocc_10k/full \\
         --n 25 --output-dir results/qualitative_examples
 """
 

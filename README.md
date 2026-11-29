@@ -133,11 +133,12 @@ conda create -n graphspar3d python=3.10 -y
 conda activate graphspar3d
 pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
 pip install -r requirements.txt
+python tools/setup/clone_external.py --install    # SAM 2 + VGGT at the commits used for the paper
 pip install -e .
+python tools/setup/download_checkpoints.py        # SAM 2.1, VGGT-1B, DINOv2 ViT-B/14 (pinned revisions)
 ```
 
-SAM 2.1 and VGGT are installed from source at pinned commits, and the model weights go in
-`checkpoints/`. Both steps are described in [docs/installation.md](docs/installation.md).
+The shape-head checkpoint is described in [checkpoints/README.md](checkpoints/README.md).
 
 ## Dataset and benchmark preparation
 
@@ -179,7 +180,7 @@ See [docs/training.md](docs/training.md), which also covers the threshold calibr
 
 ```bash
 python tools/run_pipeline.py --image examples/images/clevr_sample_1.png --device cuda \
-    --question "How many objects are to the left of the brown cylinder?"
+    --question "How many objects are to the left of the blue cylinder?"
 ```
 
 The run is written to `outputs/run_<timestamp>/`. It holds one folder per stage:
@@ -257,6 +258,11 @@ accuracy compares program execution on the predicted graph with execution on the
 | Counterfactual reasoning | 89.85 | 91.05 |
 | Perception gap (100 − accuracy) | 10.66 | 10.11 |
 
+**Reproduction status.** With this release's code, every value in these tables was recomputed from
+the scene graphs saved by the paper's evaluation runs, and all of them match. All 19,974 answers
+are identical. Running the perception stage from scratch was checked on two images, which matched;
+it was not repeated on all 1,000 images. Details are in [docs/reproduction.md](docs/reproduction.md).
+
 Limitations stated in the paper:
 
 - Results use oracle functional programs on synthetic CLEVR scenes.
@@ -278,12 +284,15 @@ following:
 
 The paper reports two ablations:
 
-- **Component-wise ablation** (Table 6, CLEVR split, a replay on 499 images / 9,980 questions):
+- **Component-wise ablation** (Table 5, CLEVR split, a replay on 499 images / 9,980 questions):
   raw SAM2 → + background filtering → + phantom filtering → + graph-aware de-duplication.
   It is produced by [`tools/ablation/run_mask_ablation_eval.py`](tools/ablation/run_mask_ablation_eval.py).
-- **Scene-graph sparsification** (Fig. 4): QA accuracy as nodes and edges are removed.
+- **Scene-graph sparsification** (Fig. 4): QA accuracy as nodes and edges are removed. It is
+  produced by [`tools/ablation/run_graph_fidelity_ablation.py`](tools/ablation/run_graph_fidelity_ablation.py)
+  and plotted with [`tools/paper/plot_graph_sparsification.py`](tools/paper/plot_graph_sparsification.py).
 
-The commands and their current reproduction status are in [docs/reproduction.md](docs/reproduction.md).
+Re-running both ablations with this release on the stored paper runs reproduces every value in Table 5
+and Fig. 4 exactly. The commands are in [docs/reproduction.md](docs/reproduction.md).
 
 ## Checkpoints
 

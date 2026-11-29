@@ -12,7 +12,7 @@ Gate criteria:
 Usage (defaults match the test_stage_* outputs):
     conda activate final_full_pipeline
     cd FINAL_FULL_PIPELINE
-    python scripts/test_visualization.py --image data/test.png
+    python experiments/gates/test_visualization.py --image data/test.png
 """
 
 from __future__ import annotations

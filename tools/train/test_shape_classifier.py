@@ -41,7 +41,7 @@ def main() -> None:
     if not checkpoint.exists():
         raise FileNotFoundError(
             f"Checkpoint not found: {checkpoint}\n"
-            "Train first: python train_shape_classifier.py"
+            "Train first: python tools/train/train_shape_classifier.py"
         )
 
     clf = Dinov2ShapeClassifier(

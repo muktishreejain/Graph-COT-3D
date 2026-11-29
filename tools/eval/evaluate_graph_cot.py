@@ -12,7 +12,7 @@ Architecture:
                           Qwen2.5-VL-3B (optional)
                                     ↓
               Explanation / Verification / Confidence
-              (see scripts/verify_graph_cot_qwen.py)
+              (see tools/eval/verify_graph_cot_qwen.py)
 """
 
 from __future__ import annotations

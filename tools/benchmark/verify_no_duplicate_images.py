@@ -20,7 +20,7 @@ def find_duplicate_pngs(run_dir: Path) -> dict[str, list[str]]:
 def main() -> None:
     run_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     if run_dir is None or not run_dir.exists():
-        raise SystemExit("Usage: python scripts/verify_no_duplicate_images.py <run_dir>")
+        raise SystemExit("Usage: python tools/benchmark/verify_no_duplicate_images.py <run_dir>")
     dups = find_duplicate_pngs(run_dir)
     if dups:
         print(f"FAIL: {len(dups)} duplicate PNG group(s)")

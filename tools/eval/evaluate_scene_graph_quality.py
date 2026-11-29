@@ -15,16 +15,16 @@ Examples
 Evaluate a full pipeline run laid out as outputs/<run>/<split>/image_XXXXXX/
 {scene_graph.json, gt_scene_graph.json, predictions.json}:
 
-    python evaluate_scene_graph_quality.py --root outputs/clevr_spatialocc_10k/full
+    python tools/eval/evaluate_scene_graph_quality.py --root outputs/clevr_spatialocc_10k/full
 
 Evaluate predicted/ground-truth graphs stored in two flat directories,
 matched by filename stem:
 
-    python evaluate_scene_graph_quality.py --pred-dir preds/ --gt-dir gt/
+    python tools/eval/evaluate_scene_graph_quality.py --pred-dir preds/ --gt-dir gt/
 
 Speed up GED on a large dataset with a subsample and parallel workers:
 
-    python evaluate_scene_graph_quality.py --root outputs/milestones_full_eval/n500 \\
+    python tools/eval/evaluate_scene_graph_quality.py --root outputs/milestones_full_eval/n500 \\
         --sample 200 --workers 8 --ged-timeout 5
 """
 

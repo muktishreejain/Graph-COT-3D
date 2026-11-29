@@ -14,4 +14,4 @@ perception:
   use_size_estimator: true       # size confidence from 3D volume clustering
   use_sam_score_in_uncertainty: true  # wire masks.json sam_score into probabilistic graph
   # Shape final label: decide_shape() ordered arbitration (perception/fusion.py)
-  # Thresholds: configs/shape_geometry_thresholds.json (calibrate via scripts/calibrate_shape_geometry_thresholds.py)
+  # Thresholds: configs/shape_geometry_thresholds.json (calibrate via tools/train/calibrate_shape_geometry_thresholds.py)

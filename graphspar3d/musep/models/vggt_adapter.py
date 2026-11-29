@@ -319,7 +319,7 @@ class VGGTAdapter:
         raise ImportError(
             "VGGT package not found.\n"
             "  Option A: pip install -e external/VGGT  (after cloning)\n"
-            "  Option B: Run scripts/clone_external.ps1 first"
+            "  Option B: Run python tools/setup/clone_external.py --install first"
         )
 
     def _extract_point_map(self, predictions: Dict[str, Any]) -> np.ndarray:

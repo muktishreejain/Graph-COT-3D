@@ -305,7 +305,7 @@ def main() -> int:
         "",
         "## Interpretation",
         "",
-        "Run `scripts/run_recovery_isolation.py` for per-mechanism isolated ROI.",
+        "Run `experiments/analysis/run_recovery_isolation.py` for per-mechanism isolated ROI.",
     ])
     (out_dir / "recovery_mechanism_analysis.md").write_text("\n".join(md_lines), encoding="utf-8")
 

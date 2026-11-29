@@ -137,7 +137,7 @@ class RuntimeProfiler:
             "gate_perception.py runs in a SINGLE Python process (direct import of main.run_pipeline).",
             "It does NOT spawn subprocess workers or ProcessPoolExecutor.",
             "Multiple python.exe instances during a gate run typically come from:",
-            "  - Other eval jobs (evaluate_clevr_questions.py --workers N)",
+            "  - Other eval jobs (tools/eval/evaluate_clevr_questions.py --workers N)",
             "  - IDE / conda / background agents",
             "  - profile_gate.py wrapper (spawns one child for comparison runs only)",
         ])

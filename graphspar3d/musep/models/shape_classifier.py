@@ -62,8 +62,8 @@ class Dinov2ShapeClassifier:
         if not ckpt_path.exists():
             raise FileNotFoundError(
                 f"Shape classifier checkpoint missing: {ckpt_path}\n"
-                "Create dataset: python scripts/create_clevr_shape_dataset.py\n"
-                "Train: python train_shape_classifier.py"
+                "Create dataset: python tools/train/create_clevr_shape_dataset.py\n"
+                "Train: python tools/train/train_shape_classifier.py"
             )
 
         ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)

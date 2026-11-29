@@ -1,8 +1,9 @@
 # Methodology and code map
 
 This page follows Section 3 of the paper. For each step it names the module that implements it and
-the configuration key that controls it. Paths are relative to `graphspar3d/`, and configuration
-keys refer to `configs/clevr_spatialocc_10k.yaml`, the configuration used for the paper.
+the configuration key that controls it. Paths are relative to `graphspar3d/`. Configuration keys
+name sections of the merged pipeline configuration (`configs/pipeline.yaml` and the other files
+listed in [configs/README.md](../configs/README.md)), which is what the paper's runs used.
 
 <p align="center"><img src="assets/fig1_framework_overview.png" width="95%" alt="GraphSpaR3D framework overview"></p>
 
@@ -57,7 +58,7 @@ hand-crafted geometric scores sᵣ and normalises them with a softmax. The score
 - a residual `none` score.
 
 Following the paper, **this mode was not enabled for the reported results**. It is used only by
-`evaluate_clevr_questions.py --probabilistic` (together with `symgrap/probabilistic_executor.py`).
+`tools/eval/evaluate_clevr_questions.py --probabilistic` (together with `symgrap/probabilistic_executor.py`).
 
 **Occlusion.** `utils/occlusion_edges.py: add_nearest_behind_occlusion_edges` makes object *i*
 occlude the object behind it whose 2D bounding-box centre is nearest, and adds

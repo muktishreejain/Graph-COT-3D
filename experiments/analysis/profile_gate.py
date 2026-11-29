@@ -19,12 +19,12 @@ DEBUG_DIR = PROJECT_ROOT / "outputs" / "debug"
 def _write_callgraph() -> None:
     text = """# CLEVR Gate Perception — Runtime Call Graph
 
-Generated from static analysis of `scripts/gate_perception.py` (optimized path).
+Generated from static analysis of `experiments/analysis/gate_perception.py` (optimized path).
 
 ## Optimized gate path (default)
 
 ```
-scripts/gate_perception.py::main()
+experiments/analysis/gate_perception.py::main()
   └─ clevr.image_runner.run_perception_pipeline()
        └─ main.run_pipeline(run_phases_06_09=False, use_qwen=False, skip_visualizations=True)
             ├─ pipeline.stage01_masks.Stage01Masks.run()
@@ -80,8 +80,8 @@ Same as above, plus:
 | Entry point | Launched by gate? |
 |-------------|-------------------|
 | `run_full_pipeline.py` | No |
-| `evaluate_clevr_questions.py` | No |
-| `scripts/run_clevr_val_full.py` | No |
+| `tools/eval/evaluate_clevr_questions.py` | No |
+| `tools/run/run_clevr_val_full.py` | No |
 | `ProcessPoolExecutor` workers | No (only in full eval with `--workers > 1`) |
 | Subprocess of `main.py` | No (direct import) |
 

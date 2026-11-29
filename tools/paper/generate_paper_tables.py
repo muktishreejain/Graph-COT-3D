@@ -8,7 +8,7 @@ paragraph is loaded from an evaluation JSON (or recomputed from saved scene
 graphs). Unavailable metrics are reported as ``N/A`` and never estimated.
 
 Usage:
-    python scripts/generate_paper_tables.py
+    python tools/paper/generate_paper_tables.py
 
 Outputs (all under ``paper/``):
     tables/table1_ablation.{tex,docx,csv}
@@ -1071,7 +1071,7 @@ def main() -> int:
 
     print()
     print("=== Regeneration command ===")
-    print("  python scripts/generate_paper_tables.py")
+    print("  python tools/paper/generate_paper_tables.py")
     return 0
 
 

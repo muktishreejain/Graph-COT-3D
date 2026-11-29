@@ -10,7 +10,7 @@ Gate criteria:
 Usage:
     conda activate final_full_pipeline
     cd FINAL_FULL_PIPELINE
-    python scripts/test_stage_03_attributes.py \\
+    python experiments/legacy/test_stage_03_attributes_detection_era.py \\
         --image data/test.png \\
         --masks_json outputs/.../02_segmentation/masks.json \\
         --stage2_dir outputs/.../02_segmentation

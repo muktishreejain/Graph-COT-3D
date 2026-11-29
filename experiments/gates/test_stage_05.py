@@ -13,7 +13,7 @@ Gate criteria:
 Usage:
     conda activate final_full_pipeline
     cd FINAL_FULL_PIPELINE
-    python scripts/test_stage_05.py --objects_3d outputs/.../objects_3d.json
+    python experiments/gates/test_stage_05.py --objects_3d outputs/.../objects_3d.json
                                      --stage2_dir  outputs/.../02_segmentation
                                      --image       path/to/image.png
 """

@@ -35,7 +35,7 @@ def main() -> int:
 
     failure_path = eval_dir / "failure_analysis" / "failure_analysis.json"
     if not failure_path.is_file():
-        print(f"Missing {failure_path} — run scripts/run_failure_analysis.py first", file=sys.stderr)
+        print(f"Missing {failure_path} — run experiments/analysis/run_failure_analysis.py first", file=sys.stderr)
         return 1
 
     failure_report = json.loads(failure_path.read_text(encoding="utf-8"))

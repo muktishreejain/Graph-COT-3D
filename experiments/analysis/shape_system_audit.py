@@ -419,7 +419,7 @@ Phase-1 inference previously used **mask-composited crops** (`use_crop_hygiene` 
 - Integrity: {dataset_audit.get('duplicate_stems', 0)} duplicate stems, {dataset_audit.get('corrupt_count', 0)} corrupt files
 """),
         ("2. Validation results", f"""```json
-{json.dumps(eval_report or {'note': 'run evaluate_shape_classifier.py'}, indent=2)}
+{json.dumps(eval_report or {'note': 'run tools/train/evaluate_shape_classifier.py'}, indent=2)}
 ```"""),
         ("3. Crop audit", "\n".join(shift_lines) + "\n\nSee `outputs/debug_shapes/obj_XX_crop.png` vs `obj_XX_masked_crop.png`."),
         ("4. Distribution-shift analysis", """Training crops are **full scene rectangles**. Mask-composite inference fills non-mask pixels with flat gray — shifts DINOv2 embeddings. `scene_bbox` mode aligns inference with training."""),
@@ -486,12 +486,12 @@ def main() -> None:
     object_rows = audit_objects(run_dir, args.out_dir, clf, args.data_dir, train_index)
 
     eval_report = None
-    if not args.skip_eval and (PROJECT_ROOT / "evaluate_shape_classifier.py").exists():
+    if not args.skip_eval and (PROJECT_ROOT / "tools/train/evaluate_shape_classifier.py").exists():
         import subprocess
         eval_out = args.out_dir / "per_class_metrics.json"
         cm_out = args.out_dir / "confusion_matrix.png"
         subprocess.run([
-            sys.executable, str(PROJECT_ROOT / "evaluate_shape_classifier.py"),
+            sys.executable, str(PROJECT_ROOT / "tools/train/evaluate_shape_classifier.py"),
             "--output", str(eval_out),
         ], cwd=str(PROJECT_ROOT), check=False)
         if eval_out.exists():

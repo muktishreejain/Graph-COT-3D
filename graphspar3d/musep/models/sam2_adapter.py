@@ -339,7 +339,7 @@ class Sam2Adapter:
         if not self.checkpoint or not Path(self.checkpoint).exists():
             raise FileNotFoundError(
                 f"SAM 2.1 checkpoint not found: {self.checkpoint}\n"
-                f"Download with: scripts/install_windows.ps1"
+                f"Download with: python tools/setup/download_checkpoints.py"
             )
 
         sam2_model = build_sam2(

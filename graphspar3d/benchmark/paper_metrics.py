@@ -237,7 +237,7 @@ def load_graph_accuracy(eval_dir: Path) -> Tuple[Optional[float], MetricProvenan
         )
     return None, MetricProvenance(
         "graph_accuracy", "unavailable",
-        "spatial_ceiling.json missing — run scripts/score_spatial_ceiling.py",
+        "spatial_ceiling.json missing — run python -m graphspar3d.benchmark.spatial_ceiling",
     )
 
 

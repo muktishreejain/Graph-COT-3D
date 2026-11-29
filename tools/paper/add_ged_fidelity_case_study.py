@@ -14,7 +14,7 @@ Default cases are the two verified in conversation:
 
 Example
 -------
-    python add_ged_fidelity_case_study.py --root outputs/clevr_spatialocc_10k/full
+    python tools/paper/add_ged_fidelity_case_study.py --root outputs/clevr_spatialocc_10k/full
 """
 
 from __future__ import annotations

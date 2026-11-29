@@ -60,7 +60,7 @@ def main() -> int:
 
     if not args.skip_eval:
         eval_cmd = [
-            py, "evaluate_clevr_questions.py", *cfg,
+            py, "tools/eval/evaluate_clevr_questions.py", *cfg,
             "--dataset", args.dataset,
             "--split", args.split,
             "--run_tag", args.run_tag,

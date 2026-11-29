@@ -9,7 +9,7 @@ Reports:
 Saves ``attribute_metrics.json``.
 
 Usage:
-    python scripts/evaluate_attributes.py \\
+    python tools/eval/evaluate_attributes.py \\
         --attributes outputs/run_xxx/03_attributes/attributes.json \\
         --masks_json outputs/run_xxx/02_segmentation/masks.json \\
         --clevr_scenes data/CLEVR_v1.0/scenes/CLEVR_val_scenes.json \\

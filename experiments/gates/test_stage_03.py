@@ -12,7 +12,7 @@ Gate criteria:
 Usage:
     conda activate final_full_pipeline
     cd FINAL_FULL_PIPELINE
-    python scripts/test_stage_03.py --image path/to/clevr_image.png
+    python experiments/gates/test_stage_03.py --image path/to/clevr_image.png
 """
 
 from __future__ import annotations

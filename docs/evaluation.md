@@ -58,7 +58,7 @@ RTX 4060 Ti. On those two images it gave the same 40 predictions as the paper's 
 
 ## 2. Scene-graph metrics (MuseP and 3DPSG tables)
 
-`evaluate_clevr_questions.py` computes these metrics automatically. They can also be recomputed for
+`tools/eval/evaluate_clevr_questions.py` computes these metrics automatically. They can also be recomputed for
 an existing output directory:
 
 ```bash
@@ -108,8 +108,8 @@ Graph-CoT step corresponds to an executed program step.
 ## 5. Parser-only evaluation
 
 The paper reports the rule-based natural-language parser separately: 35.4% on CLEVR and 35.5% on
-CLEVR-CoGenT, using the same predicted scene graphs. The command that reproduces this number is
-listed in [reproduction.md](reproduction.md).
+CLEVR-CoGenT, using the same predicted scene graphs. Reproduce it with `tools/eval/replay_parser_eval.py`; see
+[reproduction.md](reproduction.md#3-parser-only-accuracy-sec-33).
 
 ## 6. Baseline comparisons
 

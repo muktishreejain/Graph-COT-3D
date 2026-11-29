@@ -2,7 +2,7 @@
 test_occlusion.py — Occlusion validation for Phase-1 outputs.
 
 Usage:
-    python scripts/test_occlusion.py --run_dir outputs/run_xxx
+    python experiments/gates/test_occlusion.py --run_dir outputs/run_xxx
 """
 
 from __future__ import annotations

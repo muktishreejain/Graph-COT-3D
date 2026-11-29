@@ -124,14 +124,14 @@ def validate_all_checkpoints(cfg: Optional[dict] = None) -> Tuple[Dict[str, str]
     )
     status["dinov2_backbone"] = "OK" if has_dino_backbone else "MISSING"
     if not has_dino_backbone:
-        missing.append(f"dinov2 backbone ({dino_dir}) — run scripts/setup_dinov2_checkpoint.py")
+        missing.append(f"dinov2 backbone ({dino_dir}) — run python tools/setup/download_checkpoints.py")
 
     shape_ckpt = resolve_shape_classifier(cfg)
     paths["shape_classifier"] = str(shape_ckpt)
     status["shape_classifier"] = "OK" if shape_ckpt.exists() else "MISSING"
     if not shape_ckpt.exists():
         missing.append(
-            f"shape_classifier ({shape_ckpt}) — run train_shape_classifier.py after creating dataset"
+            f"shape_classifier ({shape_ckpt}) — run tools/train/train_shape_classifier.py after creating dataset"
         )
 
     if missing:

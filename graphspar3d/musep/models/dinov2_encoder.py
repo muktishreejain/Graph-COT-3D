@@ -41,7 +41,7 @@ class Dinov2Encoder:
         if not self.checkpoint_dir.exists():
             raise FileNotFoundError(
                 f"DINOv2 checkpoint missing: {self.checkpoint_dir}\n"
-                "Run: python scripts/setup_dinov2_checkpoint.py  (backbone only)"
+                "Run: python tools/setup/download_checkpoints.py"
             )
         if not (self.checkpoint_dir / "config.json").exists():
             raise FileNotFoundError(

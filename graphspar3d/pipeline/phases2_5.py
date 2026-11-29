@@ -335,7 +335,7 @@ def run_phases2_5(
         node_confs = [float(n.get("confidence", 0.5)) for n in prob_graph.get("nodes", [])]
         ece, mce, bin_details = expected_calibration_error(node_confs, [True] * len(node_confs))
         out.write_json({
-            "note": "Node existence confidence ECE (GT unavailable per run); use evaluate_clevr_pipeline.py for attribute ECE",
+            "note": "Node existence confidence ECE (GT unavailable per run); use experiments/legacy/evaluate_clevr_pipeline_attr_ece.py for attribute ECE",
             "existence_ece": ece,
             "existence_mce": mce,
             "bins": bin_details,

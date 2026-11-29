@@ -1,5 +1,17 @@
-# CLEVR-SpatialOcc-10K benchmark configuration
-# Extends base CLEVR paths; eval outputs go to outputs/clevr_spatialocc_10k/
+# CLEVR-SpatialOcc-10K benchmark configuration (pass with --config).
+#
+# Which settings apply where:
+#   * `dataset` and `eval` are read by every benchmark tool (paths, splits, question budget).
+#   * The perception / scene-graph pipeline itself (tools/eval/evaluate_clevr_questions.py ->
+#     graphspar3d.pipeline.end_to_end) reads its parameters from the MERGED configs
+#     default.yaml, models.yaml, clevr.yaml, pipeline.yaml, attributes.yaml and phase2_5.yaml,
+#     plus code defaults, NOT from this file. For every section below except `stage01_masks` and
+#     `small_object`, the values here are identical to those effective settings. The replay tools
+#     (tools/ablation/*, graphspar3d.benchmark.mask_ablation / rerun_*) read the filter sections
+#     from this file.
+#   * `stage01_masks` and `small_object` below are NOT used for the paper results. They hold the
+#     settings of a development recovery experiment (experiments/analysis/rerun_stage01_recovery.py).
+#     The values used for the paper are in configs/pipeline.yaml.
 
 dataset:
   name: "CLEVR"
@@ -49,7 +61,7 @@ eval:
     split: "val"
     image_index: 14482
 
-# Inherit pipeline thresholds from base config
+# NOT applied by the end-to-end pipeline (see header); effective values are in configs/pipeline.yaml.
 stage01_masks:
   points_per_side: 40
   pred_iou_thresh: 0.88
@@ -70,6 +82,7 @@ depth_split:
   merge_overlap_min: 0.92
   sibling_overlap_merge_min: 0.02
 
+# NOT applied by the end-to-end pipeline (see header); effective values are in configs/pipeline.yaml.
 small_object:
   min_mask_area: 60
   small_object_area_floor: 80

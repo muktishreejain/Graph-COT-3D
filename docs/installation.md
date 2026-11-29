@@ -46,6 +46,12 @@ pip install -e .
 ## 2. SAM 2.1 and VGGT from source (pinned)
 
 ```bash
+python tools/setup/clone_external.py --install
+```
+
+This does the same as the following manual steps:
+
+```bash
 mkdir external
 git clone https://github.com/facebookresearch/sam2.git external/SAM2
 git -C external/SAM2 checkout 2b90b9f5ceec907a1c18123530e92e794ad901a4
@@ -61,7 +67,14 @@ If `vggt` is not importable, `graphspar3d.musep.models.vggt_adapter` also adds `
 
 ## 3. Model weights
 
-All weights go under `checkpoints/`, which git ignores. The expected layout:
+All weights go under `checkpoints/`, which git ignores. To download them at the revisions used
+for the paper, run:
+
+```bash
+python tools/setup/download_checkpoints.py           # add --qwen for the optional Qwen2.5-VL-3B
+```
+
+The expected layout:
 
 ```
 checkpoints/
@@ -71,6 +84,8 @@ checkpoints/
 ├── qwen/Qwen2.5-VL-3B/                         # optional, Qwen/Qwen2.5-VL-3B-Instruct
 └── shape_classifier_best.pth                   # our shape head (see checkpoints/README.md)
 ```
+
+The manual equivalent:
 
 ```bash
 # SAM 2.1 Hiera-Small

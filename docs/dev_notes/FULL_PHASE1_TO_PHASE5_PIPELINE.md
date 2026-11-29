@@ -202,4 +202,4 @@ Batch eval over CLEVR val scenes (extend with per-scene pipeline runs).
 3. **Qwen / VGGT memory** — Windows paging file must be large enough; use `--no_qwen` or `--skip_phase1`.
 4. **Softmax ≠ calibrated probability** — use ECE from `confidence_calibration.json` / CLEVR eval.
 
-See also: `docs/SHAPE_CLASSIFIER_ROOT_CAUSE_ANALYSIS.md`, `docs/SHAPE_SYSTEM_AUDIT.md`.
+See also: `docs/dev_notes/SHAPE_CLASSIFIER_ROOT_CAUSE_ANALYSIS.md`, `docs/dev_notes/SHAPE_SYSTEM_AUDIT.md`.

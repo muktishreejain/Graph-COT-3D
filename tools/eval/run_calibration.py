@@ -4,8 +4,8 @@ run_calibration.py — Confidence calibration (ECE + reliability diagrams).
 Uses CLEVR GT when available, otherwise reports diagnostic status from run outputs.
 
 Usage:
-    python scripts/run_calibration.py --run_dir outputs/run_xxx
-    python scripts/run_calibration.py --run_dir outputs/run_xxx --clevr_scenes data/CLEVR_v1.0/scenes/CLEVR_val_scenes.json
+    python tools/eval/run_calibration.py --run_dir outputs/run_xxx
+    python tools/eval/run_calibration.py --run_dir outputs/run_xxx --clevr_scenes data/CLEVR_v1.0/scenes/CLEVR_val_scenes.json
 """
 
 from __future__ import annotations

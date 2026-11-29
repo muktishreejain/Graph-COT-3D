@@ -12,7 +12,7 @@ Gate criteria:
 Usage:
     conda activate final_full_pipeline
     cd FINAL_FULL_PIPELINE
-    python scripts/test_stage_04.py --masks_json outputs/.../masks.json
+    python experiments/gates/test_stage_04.py --masks_json outputs/.../masks.json
                                      --point_map  outputs/.../point_map.npz
                                      --image      path/to/image.png
 """

@@ -1,9 +1,9 @@
 """
-evaluate_clevr_pipeline.py — CLEVR quantitative evaluation for Phase-1.
+tools/eval/evaluate_clevr_pipeline.py — CLEVR quantitative evaluation for Phase-1.
 
 Usage:
-    python scripts/evaluate_clevr_pipeline.py --run_dir outputs/run_xxx
-    python scripts/evaluate_clevr_pipeline.py --run_dir outputs/run_xxx \\
+    python tools/eval/evaluate_clevr_pipeline.py --run_dir outputs/run_xxx
+    python tools/eval/evaluate_clevr_pipeline.py --run_dir outputs/run_xxx \\
         --clevr_scenes data/CLEVR_v1.0/scenes/CLEVR_val_scenes.json --scene_index 0
 """
 

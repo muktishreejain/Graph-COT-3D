@@ -38,7 +38,7 @@ virtual environment. Use a conda environment in your user profile instead, or as
 administrator to allow the environment. Do not try to bypass the policy.
 
 ### Evaluation skips images
-`evaluate_clevr_questions.py` resumes by default and skips images that already have outputs in
+`tools/eval/evaluate_clevr_questions.py` resumes by default and skips images that already have outputs in
 `--output_dir`. Use `--force` to recompute them, or choose a fresh output directory.
 
 ### Tests are skipped
