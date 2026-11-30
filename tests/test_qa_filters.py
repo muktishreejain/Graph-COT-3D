@@ -2,22 +2,20 @@
 
 from __future__ import annotations
 
-import bootstrap  # noqa: F401
-
 import json
 from pathlib import Path
 
 import pytest
 
-from llm.answer_generator import generate_final_answer
-from llm.prompt_builder import build_prompt
-from reasoning.graph_executor import GraphExecutor
-from reasoning.graph_reasoner import GraphReasoner
-from reasoning.query_parser import ast_to_program_str, parse_question
-from reasoning.reasoning_trace import ReasoningTrace
-from xai.evidence_graph import build_evidence_graph
+from graphspar3d.explain.llm.answer_generator import generate_final_answer
+from graphspar3d.explain.llm.prompt_builder import build_prompt
+from graphspar3d.symgrap.graph_executor import GraphExecutor
+from graphspar3d.symgrap.graph_reasoner import GraphReasoner
+from graphspar3d.symgrap.query_parser import ast_to_program_str, parse_question
+from graphspar3d.symgrap.reasoning_trace import ReasoningTrace
+from graphspar3d.explain.xai.evidence_graph import build_evidence_graph
 
-TEST6_SCENE = Path(__file__).parent.parent / "outputs" / "run_20260612_172221" / "05_scene_graph" / "scene_graph.json"
+TEST6_SCENE = Path(__file__).resolve().parents[1] / "outputs" / "run_20260612_172221" / "05_scene_graph" / "scene_graph.json"
 
 
 @pytest.fixture
@@ -77,8 +75,8 @@ def test_evidence_lists_all_filtered_cubes(test6_graph):
 
 
 def test_behind_cyan_cube_returns_gray_on_test6(test6_graph):
-    from reasoning.query_parser import ast_to_program_str, parse_question
-    from xai.evidence_graph import build_evidence_graph
+    from graphspar3d.symgrap.query_parser import ast_to_program_str, parse_question
+    from graphspar3d.explain.xai.evidence_graph import build_evidence_graph
 
     q = "what is behind large cyan cube?"
     ast = parse_question(q)

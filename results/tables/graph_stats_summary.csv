@@ -1,0 +1,17 @@
+Source,Metric,Mean,Std,Min,Max
+Ground Truth,Num Nodes,6.5220,2.3361,3.0000,10.0000
+Ground Truth,Num Edges,20.7360,14.3567,3.0000,45.0000
+Ground Truth,Avg Degree,5.5220,2.3361,2.0000,9.0000
+Ground Truth,Density,1.0000,0.0000,1.0000,1.0000
+Ground Truth,Connected Components,1.0000,0.0000,1.0000,1.0000
+Ground Truth,Avg Shortest Path Length,1.0000,0.0000,1.0000,1.0000
+Ground Truth,Diameter,1.0000,0.0000,1.0000,1.0000
+Ground Truth,Clustering Coefficient,1.0000,0.0000,1.0000,1.0000
+Predicted,Num Nodes,7.1180,2.3639,2.0000,12.0000
+Predicted,Num Edges,24.5680,16.1360,1.0000,66.0000
+Predicted,Avg Degree,6.1180,2.3639,1.0000,11.0000
+Predicted,Density,1.0000,0.0000,1.0000,1.0000
+Predicted,Connected Components,1.0000,0.0000,1.0000,1.0000
+Predicted,Avg Shortest Path Length,1.0000,0.0000,1.0000,1.0000
+Predicted,Diameter,1.0000,0.0000,1.0000,1.0000
+Predicted,Clustering Coefficient,0.9980,0.0447,0.0000,1.0000

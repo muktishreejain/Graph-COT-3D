@@ -1,34 +1,47 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
+# Environments
 .venv/
-venv/
+conda/
+__pycache__/
+*.pyc
+.pytest_cache/
 
-# Data & artifacts (download separately)
-data/CLEVR_v1.0/
-data/CLEVR_CoGenT_v1.0/
-datasets/
-outputs/
-logs/
-cache/
+# Local tool settings / editor state
+.claude/
+.vscode/
+.idea/
 
-# Model weights
-checkpoints/**/*.pt
-checkpoints/**/*.pth
-checkpoints/**/*.safetensors
-checkpoints/**/*.bin
+# Packaging
+*.egg-info/
+build/
+dist/
+
+# Large model weights / checkpoints (only the README is tracked)
+checkpoints/*
+!checkpoints/README.md
+# Pre-release checkpoint location (kept as a fallback by graphspar3d.utils.checkpoint_paths)
 models/checkpoints/
 
-# IDE / OS
-.idea/
-.vscode/
+# Raw datasets (CLEVR / CLEVR-CoGenT — not ours to redistribute)
+data/CLEVR_v1.0/
+data/CLEVR_CoGenT_v1.0/
+data/*
+!data/README.md
+
+# Generated shape-classifier training crops (~550K images; regenerable via
+# tools/train/create_clevr_shape_dataset.py). Keep the small stats summary.
+datasets/clevr_shapes/train/
+datasets/clevr_shapes/val/
+
+# Vendored third-party source (SAM2/VGGT/CLIP upstream clones)
+external/
+
+# Pipeline run outputs (regenerable; large)
+outputs/
+
+# Large generated result artifacts (keep small tables/figures, drop bulky per-image dumps)
+results/qualitative_examples/graphs/
+results/qualitative_examples/graphs_notitle/
+
+# OS / editor
 .DS_Store
 Thumbs.db
-.ipynb_checkpoints/
-
-# External clones (optional local)
-external/SAM2/
-external/VGGT/
-external/GroundingDINO/
-external/CLIP/

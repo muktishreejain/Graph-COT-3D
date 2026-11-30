@@ -65,6 +65,7 @@ stage04_mask_projection:
   fallback_to_2d: true
 
 stage05_scene_graph:
+  backend: "heuristic"
   graph_layout: "spring"
   figure_dpi: 300
   figure_size: [14, 10]

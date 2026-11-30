@@ -1,0 +1,24 @@
+{
+  "clevr_root": "data/CLEVR_v1.0",
+  "output": "datasets/clevr_shapes",
+  "max_scenes": null,
+  "splits": {
+    "train": {
+      "total": 455632,
+      "per_class": {
+        "cube": 151139,
+        "sphere": 152712,
+        "cylinder": 151781
+      }
+    },
+    "val": {
+      "total": 97358,
+      "per_class": {
+        "cube": 31926,
+        "sphere": 32689,
+        "cylinder": 32743
+      }
+    }
+  },
+  "total_crops": 552990
+}

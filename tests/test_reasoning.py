@@ -2,19 +2,17 @@
 
 from __future__ import annotations
 
-import bootstrap  # noqa: F401
-
 import json
 import unittest
 from pathlib import Path
 
-from reasoning.graph_executor import GraphExecutor
-from reasoning.graph_reasoner import GraphReasoner
-from reasoning.query_parser import parse_question
-from reasoning.reasoning_trace import ReasoningTrace
+from graphspar3d.symgrap.graph_executor import GraphExecutor
+from graphspar3d.symgrap.graph_reasoner import GraphReasoner
+from graphspar3d.symgrap.query_parser import parse_question
+from graphspar3d.symgrap.reasoning_trace import ReasoningTrace
 
 
-SCENE_GRAPH_PATH = Path(__file__).parent.parent / "outputs" / "run_20260606_155921" / "05_scene_graph" / "scene_graph.json"
+SCENE_GRAPH_PATH = Path(__file__).resolve().parents[1] / "outputs" / "run_20260606_155921" / "05_scene_graph" / "scene_graph.json"
 
 
 class TestQueryParser(unittest.TestCase):

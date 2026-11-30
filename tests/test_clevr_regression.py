@@ -2,22 +2,22 @@
 
 from __future__ import annotations
 
-import bootstrap  # noqa: F401
-
 import json
 from pathlib import Path
 
 import pytest
 
-from reasoning.graph_reasoner import GraphReasoner
-from reasoning.query_parser import ast_to_program_str, parse_question
+from graphspar3d.symgrap.graph_reasoner import GraphReasoner
+from graphspar3d.symgrap.query_parser import ast_to_program_str, parse_question
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).resolve().parents[1]
 CLEVR_VAL = ROOT / "data" / "CLEVR_v1.0" / "questions" / "CLEVR_val_questions.json"
 SCENE_ROOT = ROOT / "outputs" / "clevr_test"
 
 
 def _load_val_questions() -> list:
+    if not CLEVR_VAL.is_file():
+        pytest.skip(f"CLEVR val questions not found: {CLEVR_VAL}")
     with open(CLEVR_VAL, encoding="utf-8") as f:
         return json.load(f)["questions"]
 

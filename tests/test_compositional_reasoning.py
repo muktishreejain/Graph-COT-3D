@@ -2,26 +2,24 @@
 
 from __future__ import annotations
 
-import bootstrap  # noqa: F401
-
 import json
 from pathlib import Path
 
 import pytest
 
-from counterfactual.node_removal import remove_node
-from reasoning.graph_executor import GraphExecutor
-from reasoning.graph_reasoner import GraphReasoner
-from reasoning.query_parser import (
+from graphspar3d.explain.counterfactual.node_removal import remove_node
+from graphspar3d.symgrap.graph_executor import GraphExecutor
+from graphspar3d.symgrap.graph_reasoner import GraphReasoner
+from graphspar3d.symgrap.query_parser import (
     _ast_has_relational_op,
     _split_conjunctive_relation_clauses,
     ast_to_program_str,
     parse_question,
     validate_program_completeness,
 )
-from reasoning.reasoning_trace import ReasoningTrace
+from graphspar3d.symgrap.reasoning_trace import ReasoningTrace
 
-TEST6_SCENE = Path(__file__).parent.parent / "outputs" / "run_20260612_172221" / "05_scene_graph" / "scene_graph.json"
+TEST6_SCENE = Path(__file__).resolve().parents[1] / "outputs" / "run_20260612_172221" / "05_scene_graph" / "scene_graph.json"
 
 
 @pytest.fixture
@@ -92,7 +90,7 @@ def test_r5_color_behind_green_cube(test6_graph):
 
 def test_r6_counterfactual_rightmost(test6_graph):
     """R6: removing purple sphere changes rightmost object."""
-    from core.scene_graph_io import build_node_index, node_label
+    from graphspar3d.core.scene_graph_io import build_node_index, node_label
 
     q = "if the purple sphere disappeared, what becomes the rightmost object?"
     ast = parse_question(q)
@@ -205,7 +203,7 @@ def test_incomplete_program_refuses_execution(test6_graph):
     """Unconsumed relation → program_incomplete and execution refused."""
     from unittest.mock import patch
 
-    from reasoning.query_parser import QueryNode
+    from graphspar3d.symgrap.query_parser import QueryNode
 
     q = "what is behind the large blue cube"
     bad_ast = QueryNode(
@@ -219,7 +217,7 @@ def test_incomplete_program_refuses_execution(test6_graph):
     bad_ast.params["program_incomplete"] = True
     bad_ast.params["_compile_report"] = report
 
-    with patch("reasoning.graph_reasoner.parse_question", return_value=bad_ast):
+    with patch("graphspar3d.symgrap.graph_reasoner.parse_question", return_value=bad_ast):
         answer, trace = GraphReasoner(test6_graph).reason(q)
     assert answer["answer"] == "cannot compile"
     assert trace["program_incomplete"] is True
@@ -228,8 +226,8 @@ def test_incomplete_program_refuses_execution(test6_graph):
 
 def test_r8_minimal_referring_expr_isolates(test6_graph):
     """R8: MinimalReferringExpr re-filters to exactly one node."""
-    from core.scene_graph_io import build_node_index, filter_nodes, get_attribute
-    from reasoning.query_parser import QueryNode
+    from graphspar3d.core.scene_graph_io import build_node_index, filter_nodes, get_attribute
+    from graphspar3d.symgrap.query_parser import QueryNode
 
     trace = ReasoningTrace("minimal RE")
     ex = GraphExecutor(test6_graph, trace=trace)

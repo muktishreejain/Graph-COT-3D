@@ -2,11 +2,9 @@
 
 from __future__ import annotations
 
-import bootstrap  # noqa: F401
-
 import numpy as np
 
-from perception.background_filter import BackgroundFilterConfig, is_background_fragment
+from graphspar3d.musep.perception.background_filter import BackgroundFilterConfig, is_background_fragment
 
 
 def test_rejects_floor_scale_mask():

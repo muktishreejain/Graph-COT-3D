@@ -2,11 +2,9 @@
 
 from __future__ import annotations
 
-import bootstrap  # noqa: F401
-
 import unittest
 
-from utils.object_labeling import (
+from graphspar3d.utils.object_labeling import (
     LabelValidationError,
     canonicalize_object_label,
     extract_phrase_candidates,
